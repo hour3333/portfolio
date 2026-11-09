@@ -20,6 +20,7 @@ export const siteConfig: PortfolioData = {
   // Paste your profile links below. A link left empty ("") is hidden
   // everywhere on the site, so there are never broken links.
   socials: [
+    { platform: "GitHub", url: "https://github.com/hour3333" },
     { platform: "Facebook", url: "https://www.facebook.com/lyhour3333" },
     { platform: "Telegram", url: "https://t.me/fang_yuke" },
     { platform: "TikTok", url: "https://www.tiktok.com/@dolhahhh" },
