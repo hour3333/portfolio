@@ -10,17 +10,19 @@ export const colors = {
   background: "#FAFAFA",
   white: "#FFFFFF",
   primary: "#202020",
-  secondary: "#777777",
+  secondary: "#6B6B6B",
   accent: "#3478C8",
   accentHover: "#2A60A8",
   accentLight: "#EBF2FC",
   border: "#E5E5E5",
   surface: "#FFFFFF",
   surfaceMuted: "#F5F5F5",
-  success: "#2D8A56",
+  success: "#23724A",
   successLight: "#E8F5EE",
   error: "#D14343",
   errorLight: "#FCECEC",
+  warning: "#8A5A00",
+  warningLight: "#FDF4E3",
 } as const;
 
 export const fonts = {

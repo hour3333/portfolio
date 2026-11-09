@@ -18,7 +18,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-white shadow-xs p-6 transition-shadow duration-200 hover:shadow-sm",
+        "rounded-xl border border-border bg-surface shadow-xs p-6 transition-shadow duration-200 hover:shadow-sm",
         className
       )}
       {...props}

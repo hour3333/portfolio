@@ -1,28 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Roboto_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
 import { siteConfig } from "@/data/portfolio";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "700"],
 });
+
+/**
+ * Runs before first paint:
+ * - applies the saved theme, or the system theme if none was chosen
+ *   (and keeps following the system until the visitor picks one)
+ * - adds `.js` to <html> so scroll-reveal styles only apply with JS on
+ */
+const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var m=window.matchMedia("(prefers-color-scheme: dark)");function s(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:null}catch(e){return null}}function a(t){d.setAttribute("data-theme",t);d.style.colorScheme=t}a(s()||(m.matches?"dark":"light"));m.addEventListener("change",function(e){if(!s())a(e.matches?"dark":"light")})})()`;
+
+// e.g. "CHOUN LYHOUR (Yuke) — Student & Web Developer"
+const siteTitle = `${siteConfig.name}${siteConfig.nickname ? ` (${siteConfig.nickname})` : ""} — ${siteConfig.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yourname.dev"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.title}`,
+    default: siteTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.bio,
@@ -35,9 +44,8 @@ export const metadata: Metadata = {
     "TypeScript",
     "Tailwind CSS",
     "Web Developer",
-    "Clean Design",
   ],
-  authors: [{ name: siteConfig.name, url: "https://yourname.dev" }],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   alternates: {
     canonical: "/",
@@ -45,14 +53,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://yourname.dev",
+    url: siteConfig.url,
     siteName: `${siteConfig.name} Portfolio`,
-    title: `${siteConfig.name} — ${siteConfig.title}`,
+    title: siteTitle,
     description: siteConfig.bio,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.title}`,
+    title: siteTitle,
     description: siteConfig.bio,
   },
   robots: {
@@ -69,7 +77,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFAFA",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -80,7 +91,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${robotoMono.variable} scroll-smooth`}>
+    // suppressHydrationWarning: the inline script sets data-theme/class on
+    // <html> before React hydrates, so its attributes differ on purpose.
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

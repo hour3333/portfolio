@@ -1,9 +1,8 @@
-"use client";
-
 import React from "react";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { sampleSkills } from "@/data/portfolio";
 import { SkillGroup } from "@/types";
 import { cn } from "@/lib/utils";
@@ -69,20 +68,7 @@ export const Skills: React.FC<SkillsProps> = ({
     >
       <Container>
         {/* ── Section Header ── */}
-        <div className="mb-14 sm:mb-16 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white text-xs font-mono text-secondary mb-4 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span>{badgeText}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-primary">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="mt-4 font-mono text-secondary text-sm sm:text-base leading-relaxed">
-              {subtitle}
-            </p>
-          )}
-        </div>
+        <SectionHeader label={badgeText} title={title} subtitle={subtitle} />
 
         {/* ── Responsive Grid of Minimal Category Cards ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -159,7 +145,7 @@ export const Skills: React.FC<SkillsProps> = ({
               Always expanding my repertoire — currently deepening my knowledge in systems programming &amp; full-stack web architectures.
             </p>
           </div>
-          <span className="font-mono text-xs text-secondary/70 shrink-0">
+          <span className="font-mono text-xs text-secondary shrink-0">
             Updated for 2026
           </span>
         </div>

@@ -1,41 +1,36 @@
 import React from "react";
 import { Container } from "@/components/ui/Container";
-import { siteConfig } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons/BrandIcons";
+import { siteConfig, visibleSocials } from "@/data/portfolio";
+import { getSocialIcon } from "@/components/icons/BrandIcons";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-border bg-surface-muted mt-auto">
-      <Container className="py-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm font-mono text-secondary">
-            © {siteConfig.name}. Built with Next.js &amp; Tailwind CSS
-          </p>
+    <footer className="border-t border-border">
+      <Container className="flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
+        <p className="font-mono text-xs text-secondary">
+          © {siteConfig.name} · Built with Next.js &amp; Tailwind CSS
+        </p>
 
-          <div className="flex items-center gap-1 sm:gap-2">
-            {siteConfig.socials.map((social) => {
-              const Icon =
-                social.platform === "GitHub"
-                  ? GithubIcon
-                  : social.platform === "LinkedIn"
-                  ? LinkedinIcon
-                  : TwitterIcon;
-
-              return (
+        {visibleSocials.length > 0 && (
+        <ul className="flex items-center gap-1">
+          {visibleSocials.map((social) => {
+            const Icon = getSocialIcon(social.platform);
+            return (
+              <li key={social.platform}>
                 <a
-                  key={social.platform}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-secondary hover:text-accent hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   aria-label={social.platform}
+                  className="flex h-11 w-11 items-center justify-center rounded-lg text-secondary transition-colors hover:bg-surface-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-[18px] w-[18px]" />
                 </a>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
+        )}
       </Container>
     </footer>
   );

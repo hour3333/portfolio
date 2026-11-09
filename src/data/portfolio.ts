@@ -1,37 +1,38 @@
 import { PortfolioData, ProjectItem, ExperienceItem, SkillGroup } from "@/types";
 import { projectsData } from "./projects";
 
+const NAME = "CHOUN LYHOUR";
+
 export const siteConfig: PortfolioData = {
-  name: "Alex Morgan",
+  name: NAME,
+  nickname: "Yuke",
   title: "Student & Web Developer",
+  url: "https://fangyuke.dev",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
-  location: "San Francisco, CA",
-  email: "alex.morgan@example.com",
+  photo: {
+    // Drop your photo at public/images/profile.jpg (portrait, ~1000×1250px works best).
+    // Until then, an initials placeholder is shown.
+    src: "/images/profile.jpg",
+    alt: `Portrait of ${NAME}`,
+  },
+  email: "chounlyhour13@gmail.com",
+  // Paste your profile links below. A link left empty ("") is hidden
+  // everywhere on the site, so there are never broken links.
   socials: [
-    {
-      platform: "GitHub",
-      url: "https://github.com",
-      icon: "Github",
-    },
-    {
-      platform: "LinkedIn",
-      url: "https://linkedin.com",
-      icon: "Linkedin",
-    },
-    {
-      platform: "Twitter",
-      url: "https://twitter.com",
-      icon: "Twitter",
-    },
+    { platform: "Facebook", url: "https://www.facebook.com/lyhour3333" },
+    { platform: "Telegram", url: "https://t.me/fang_yuke" },
+    { platform: "TikTok", url: "https://www.tiktok.com/@dolhahhh" },
   ],
   navItems: [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
 };
+
+/** Social links that have a URL filled in — use this to render links. */
+export const visibleSocials = siteConfig.socials.filter((social) => social.url.trim() !== "");
 
 export const sampleProjects: ProjectItem[] = projectsData;
 
@@ -73,6 +74,11 @@ export const sampleSkills: SkillGroup[] = [
   {
     category: "Development Tools",
     description: "Version control, collaboration workflows, and modern editor tooling.",
-    skills: ["Git", "GitHub", "Visual Studio Code"],
+    skills: ["Git", "GitHub", "Visual Studio Code", "Docker"],
+  },
+  {
+    category: "Cloud & Deployment",
+    description: "Hosting, databases, and shipping apps to the web.",
+    skills: ["Firebase", "Railway", "Render"],
   },
 ];

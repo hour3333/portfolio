@@ -1,268 +1,211 @@
-"use client";
-
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
+import { BookOpen, Heart, Info, Layers, Quote, User } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
-import { cn } from "@/lib/utils";
-import {
-  Code2,
-  Compass,
-  Cpu,
-  Target,
-  Sparkles,
-} from "lucide-react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
+import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
+import { siteConfig, sampleSkills } from "@/data/portfolio";
+import { SkillGroup } from "@/types";
+import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   About Section Component
+   About Section — Bento grid
    ========================================================================
-   Design: Clean Editorial Layout
-   - Section heading: "A Little About Me"
-   - Personal introduction
-   - Passion for technology & computing
-   - Programming & modern web development focus
-   - Personal interests & creative curiosities
-   - Future goals & aspirations
-   - Minimal image usage with thin borders and subtle captions
-   - No education section (as requested)
+   Tiles of different sizes instead of one long text column:
+     Story (large) · Quick facts · Currently learning
+     Tech stack (large) · Interests · Motto
+   Layout (lg, 6 cols):        sm (2 cols): Story full width, then pairs
+     [ Story      ][Facts  ]
+     [ Story      ][Learn  ]
+     [ Stack      ][Inter. ]
+     [ Stack      ][Motto  ]
    ======================================================================== */
-
-export interface FocusArea {
-  title: string;
-  description: string;
-  icon?: React.ElementType;
-}
 
 export interface AboutProps {
   heading?: string;
-  badgeText?: string;
+  subtitle?: string;
   introParagraphs?: string[];
-  passionParagraph?: string;
-  webDevParagraph?: string;
   goalsParagraph?: string;
+  facts?: { label: string; value: string }[];
+  learning?: string[];
+  skillGroups?: SkillGroup[];
   interests?: string[];
-  focusAreas?: FocusArea[];
-  image?: {
-    src: string;
-    alt: string;
-    caption?: string;
-  };
+  quote?: { text: string; author: string };
   className?: string;
 }
-
-const DEFAULT_FOCUS_AREAS: FocusArea[] = [
-  {
-    title: "Software Craftsmanship",
-    description: "Writing clean, type-safe, maintainable TypeScript & React code with sound architectural patterns.",
-    icon: Code2,
-  },
-  {
-    title: "Systems & Architecture",
-    description: "Understanding how computers work under the hood — from networks and protocols to modern runtimes.",
-    icon: Cpu,
-  },
-  {
-    title: "UI/UX & Accessibility",
-    description: "Refining micro-interactions, responsive typography, semantic markup, and zero-clutter layouts.",
-    icon: Compass,
-  },
-];
 
 const DEFAULT_INTERESTS = [
   "Web Standards",
   "Design Systems",
   "TypeScript",
   "Open Source",
-  "Minimalist Architecture",
   "Tech History",
   "Mechanical Keyboards",
   "Reading Non-Fiction",
 ];
 
-const DEFAULT_IMAGE = {
-  src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
-  alt: "Clean minimalist desk setup with modern laptop, code editor, and natural light",
-  caption: "Workspace & digital lab — where ideas become software.",
-};
+/* ── Tile shell ─────────────────────────────────────────────────────── */
+function Tile({
+  icon: Icon,
+  label,
+  className,
+  delay,
+  children,
+}: {
+  icon: React.ElementType;
+  label: string;
+  className?: string;
+  delay?: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <Reveal delay={delay} className={className}>
+      <div className="h-full rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-7">
+        <h3 className="mb-4 flex items-center gap-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-secondary">
+          <Icon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+          {label}
+        </h3>
+        {children}
+      </div>
+    </Reveal>
+  );
+}
 
 export const About: React.FC<AboutProps> = ({
   heading = "A Little About Me",
-  badgeText = "Introduction",
+  subtitle = "Who I am, what I build with, and what keeps me curious.",
   introParagraphs = [
     "I'm a curious student and developer who discovered early on that code is one of the most powerful mediums for creative expression and problem-solving.",
-    "What began as tinkering with simple web pages quickly turned into a deep obsession with how software is designed, engineered, and experienced by real people.",
+    "What began as tinkering with simple web pages quickly turned into a deep interest in how software is designed, engineered, and experienced by real people.",
   ],
-  passionParagraph = "Technology has always fascinated me because it's fundamentally about human empowerment. I love taking complex, abstract problems and breaking them down into elegant, modular solutions that make everyday digital life simpler, faster, and more delightful.",
-  webDevParagraph = "In web development, I gravitate toward modern ecosystems like Next.js, React, and TypeScript. I care deeply about performance budgets, responsive typography, intuitive user interfaces, and the small details that make software feel thoughtful and cohesive.",
-  goalsParagraph = "Looking ahead, my goal is to continue mastering full-stack web engineering, contribute to impactful open-source projects, and build digital tools that blend technical rigor with human-centered aesthetics.",
+  goalsParagraph = "Next, I want to keep growing as a full-stack web engineer, contribute to open-source projects, and build tools that are both technically solid and pleasant to use.",
+  facts = [
+    ...(siteConfig.nickname ? [{ label: "Nickname", value: siteConfig.nickname }] : []),
+    ...(siteConfig.location ? [{ label: "Based in", value: siteConfig.location }] : []),
+    { label: "Role", value: siteConfig.title },
+    { label: "Focus", value: "Web development" },
+  ],
+  learning = ["Full-stack architecture", "Systems programming", "TypeScript"],
+  skillGroups = sampleSkills,
   interests = DEFAULT_INTERESTS,
-  focusAreas = DEFAULT_FOCUS_AREAS,
-  image = DEFAULT_IMAGE,
+  quote = {
+    text: "Simplicity is about subtracting the obvious and adding the meaningful.",
+    author: "John Maeda",
+  },
   className,
 }) => {
-  const [imageError, setImageError] = useState(false);
+  // Running chip number across all tech-stack groups, so chips pop in one
+  // after another through the whole tile instead of restarting per group.
+  const chipOffsets = skillGroups.map((_, gi) =>
+    skillGroups.slice(0, gi).reduce((total, g) => total + g.skills.length, 0)
+  );
 
   return (
-    <section
-      id="about"
-      aria-label="About Me"
-      className={cn("py-20 md:py-28 border-t border-border bg-background", className)}
-    >
+    <section id="about" aria-label="About me" className={cn("py-16 sm:py-24", className)}>
       <Container>
-        {/* ── Section Header ── */}
-        <div className="mb-14 sm:mb-16 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white text-xs font-mono text-secondary mb-4 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span>{badgeText}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-primary">
-            {heading}
-          </h2>
-        </div>
+        <Reveal group>
+          <SectionHeader index="01" label="About" title={heading} subtitle={subtitle} />
+        </Reveal>
 
-        {/* ── Editorial Two-Column Layout ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* ── Left Column: Editorial Narrative (7 cols) ── */}
-          <div className="lg:col-span-7 flex flex-col space-y-8">
-            {/* Personal Introduction */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {/* ── Story ── */}
+          <Tile icon={User} label="The story so far" className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
             <div className="space-y-4">
-              <h3 className="font-sans font-bold text-lg sm:text-xl text-primary flex items-center gap-2">
-                <span>The Story So Far</span>
-              </h3>
               {introParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="font-mono text-secondary text-sm sm:text-base leading-relaxed"
+                  className={cn(
+                    "leading-relaxed",
+                    idx === 0 ? "text-lg text-primary sm:text-xl" : "text-base text-secondary"
+                  )}
                 >
                   {paragraph}
                 </p>
               ))}
             </div>
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="mb-2 text-sm font-medium text-primary">Where I&apos;m headed</p>
+              <p className="text-base leading-relaxed text-secondary">{goalsParagraph}</p>
+            </div>
+          </Tile>
 
-            {/* Passion for Technology */}
-            <div className="space-y-3 pt-2 border-t border-border/60">
-              <h3 className="font-sans font-bold text-lg sm:text-xl text-primary">
-                Why Technology Inspires Me
-              </h3>
-              <p className="font-mono text-secondary text-sm sm:text-base leading-relaxed">
-                {passionParagraph}
+          {/* ── Quick facts ── */}
+          <Tile icon={Info} label="Quick facts" className="lg:col-span-2" delay={80}>
+            <dl className="space-y-3">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex items-baseline justify-between gap-4">
+                  <dt className="font-mono text-xs text-secondary">{fact.label}</dt>
+                  <dd className="text-right text-sm font-medium text-primary">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Tile>
+
+          {/* ── Currently learning ── */}
+          <Tile icon={BookOpen} label="Currently learning" className="lg:col-span-2" delay={160}>
+            <ul className="space-y-2.5">
+              {learning.map((item, i) => (
+                <li key={item} style={staggerStyle(i)} className="reveal-item flex items-center gap-2.5 text-sm text-primary">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Tile>
+
+          {/* ── Tech stack ── */}
+          <Tile icon={Layers} label="Tech stack" className="sm:col-span-2 lg:col-span-4 lg:row-span-2">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {skillGroups.map((group, groupIndex) => (
+                <div key={group.category}>
+                  <p className="mb-2.5 text-sm font-medium text-primary">{group.category}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.skills.map((skill, i) => {
+                      const TechIcon = TECH_ICON_MAP[skill];
+                      return (
+                        <li
+                          key={skill}
+                          style={staggerStyle(chipOffsets[groupIndex]! + i)}
+                          className="reveal-item inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-muted px-2.5 py-1 font-mono text-xs text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent"
+                        >
+                          {TechIcon && <TechIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                          {skill}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Tile>
+
+          {/* ── Interests ── */}
+          <Tile icon={Heart} label="Interests" className="lg:col-span-2" delay={80}>
+            <ul className="flex flex-wrap gap-2">
+              {interests.map((interest, i) => (
+                <li
+                  key={interest}
+                  style={staggerStyle(i)}
+                  className="reveal-item rounded-full border border-border px-3 py-1 text-xs text-secondary"
+                >
+                  {interest}
+                </li>
+              ))}
+            </ul>
+          </Tile>
+
+          {/* ── Motto ── */}
+          <Tile icon={Quote} label="Motto" className="lg:col-span-2" delay={160}>
+            <blockquote>
+              <p className="text-lg font-medium leading-snug tracking-tight text-primary">
+                &ldquo;{quote.text}&rdquo;
               </p>
-            </div>
-
-            {/* Programming & Web Development Interest */}
-            <div className="space-y-3 pt-2 border-t border-border/60">
-              <h3 className="font-sans font-bold text-lg sm:text-xl text-primary">
-                Programming &amp; Web Craft
-              </h3>
-              <p className="font-mono text-secondary text-sm sm:text-base leading-relaxed">
-                {webDevParagraph}
-              </p>
-            </div>
-
-            {/* Future Goals */}
-            <div className="space-y-3 pt-2 border-t border-border/60">
-              <div className="flex items-center gap-2">
-                <Target className="h-4 w-4 text-accent" />
-                <h3 className="font-sans font-bold text-lg sm:text-xl text-primary">
-                  Where I&apos;m Headed
-                </h3>
-              </div>
-              <p className="font-mono text-secondary text-sm sm:text-base leading-relaxed">
-                {goalsParagraph}
-              </p>
-            </div>
-
-            {/* Editorial Highlight Quote Box */}
-            <div className="p-5 rounded-xl border border-border bg-white shadow-xs">
-              <p className="font-mono text-xs sm:text-sm text-primary italic leading-relaxed">
-                &ldquo;Simplicity is about subtracting the obvious and adding the meaningful.&rdquo;
-              </p>
-              <span className="block mt-2 font-mono text-[11px] text-secondary">
-                — John Maeda, The Laws of Simplicity
-              </span>
-            </div>
-          </div>
-
-          {/* ── Right Column: Editorial Visual & Structured Detail (5 cols) ── */}
-          <div className="lg:col-span-5 flex flex-col space-y-8">
-            {/* Minimal Editorial Image Frame */}
-            <div className="flex flex-col space-y-2.5">
-              <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-white shadow-xs group">
-                {!imageError ? (
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    onError={() => setImageError(true)}
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-surface-muted p-4 text-center font-mono text-xs text-secondary">
-                    {image.alt}
-                  </div>
-                )}
-                <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/[0.04]" />
-              </div>
-              {image.caption && (
-                <p className="font-mono text-xs text-secondary/80 px-1">
-                  {image.caption}
-                </p>
-              )}
-            </div>
-
-            {/* Core Focus Areas */}
-            <div className="p-5 sm:p-6 rounded-xl border border-border bg-white shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-border">
-                <h4 className="font-sans font-bold text-sm text-primary tracking-tight">
-                  Core Focus Areas
-                </h4>
-                <Sparkles className="h-4 w-4 text-accent" />
-              </div>
-
-              <div className="space-y-4">
-                {focusAreas.map((area, idx) => {
-                  const Icon = area.icon || Code2;
-                  return (
-                    <div key={idx} className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-surface-muted text-accent border border-border mt-0.5 shrink-0">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <h5 className="font-sans font-bold text-xs text-primary">
-                          {area.title}
-                        </h5>
-                        <p className="font-mono text-xs text-secondary leading-relaxed">
-                          {area.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Interests & Curiosities */}
-            <div className="p-5 sm:p-6 rounded-xl border border-border bg-white shadow-xs space-y-3">
-              <h4 className="font-sans font-bold text-sm text-primary tracking-tight">
-                Interests &amp; Curiosities
-              </h4>
-              <p className="font-mono text-xs text-secondary">
-                Things I read about, tinker with, and enjoy exploring outside of daily coursework:
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {interests.map((interest, idx) => (
-                  <Badge
-                    key={idx}
-                    variant="secondary"
-                    className="text-[11px] font-mono hover:border-accent/40 transition-colors"
-                  >
-                    {interest}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </div>
+              <footer className="mt-3 font-mono text-xs text-secondary">— {quote.author}</footer>
+            </blockquote>
+          </Tile>
         </div>
       </Container>
     </section>

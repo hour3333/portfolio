@@ -1,178 +1,164 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
+import { ArrowUpRight, Check, CircleAlert, Copy } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { siteConfig } from "@/data/portfolio";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
+import { getSocialIcon } from "@/components/icons/BrandIcons";
+import { siteConfig, visibleSocials } from "@/data/portfolio";
 import { SocialLink } from "@/types";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons/BrandIcons";
-import {
-  Mail,
-  Send,
-  Copy,
-  Check,
-  ArrowUpRight,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   Contact Section Component
+   Contact Section
    ========================================================================
-   Section heading: "Let's Connect"
-   Design principles:
-   - Off-white background (#FAFAFA)
-   - Black typography (#202020)
-   - Subtle blue links (#3478C8)
-   - Thin borders (#E5E5E5)
-   - Generous whitespace
-   - Minimal Lucide React icons
-   - Reusable TypeScript component with props
-   - Does not invent personal contact information (uses siteConfig)
+   One focused card: big clickable email (mailto), copy button, social
+   links. Dot texture + accent glow give it depth without clutter.
    ======================================================================== */
+
+type CopyState = "idle" | "copied" | "failed";
+
+const COPY_FEEDBACK_MS = 2500;
 
 export interface ContactProps {
   title?: string;
-  badgeText?: string;
   invitation?: string;
   email?: string;
   socials?: SocialLink[];
-  buttonText?: string;
   className?: string;
 }
 
 export const Contact: React.FC<ContactProps> = ({
   title = "Let's Connect",
-  badgeText = "Get In Touch",
-  invitation = "Whether you have a question, an opportunity, or just want to chat about web technology and software craft, feel free to reach out. My inbox is always open.",
+  invitation = "Have a question, an idea, or just want to talk about web tech? My inbox is always open.",
   email = siteConfig.email,
-  socials = siteConfig.socials,
-  buttonText = "Send an Email",
+  socials = visibleSocials,
   className,
 }) => {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCopyEmail = useCallback(() => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  // Clear any pending feedback reset on unmount
+  useEffect(
+    () => () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    },
+    []
+  );
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      // Rejects (or throws, if the API is missing on non-HTTPS origins)
+      // when the browser refuses clipboard access.
+      await navigator.clipboard.writeText(email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
     }
+
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopyState("idle"), COPY_FEEDBACK_MS);
   }, [email]);
 
   return (
-    <section
-      id="contact"
-      aria-label="Contact Information"
-      className={cn("py-20 md:py-28 border-t border-border bg-background", className)}
-    >
+    <section id="contact" aria-label="Contact" className={cn("py-16 sm:py-24", className)}>
       <Container>
-        <div className="max-w-3xl mx-auto">
-          {/* ── Section Header ── */}
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white text-xs font-mono text-secondary mb-4 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>{badgeText}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-primary">
-              {title}
-            </h2>
-            <p className="mt-4 font-mono text-secondary text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-              {invitation}
-            </p>
-          </div>
+        <Reveal>
+          <div className="relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
+            {/* Texture */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-dots [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_80%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-0 -z-10 h-64 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]"
+            />
 
-          {/* ── Main Contact Card ── */}
-          <div className="rounded-2xl border border-border bg-white shadow-xs p-5 sm:p-8 md:p-12">
-            {/* Direct Email Action Block */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-border">
-              <div className="space-y-1.5 min-w-0">
-                <span className="font-mono text-xs text-secondary flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
-                  <span>Direct Email</span>
-                </span>
-                <p className="font-mono font-medium text-sm xs:text-base sm:text-lg text-primary select-all break-all">
-                  {email}
-                </p>
-              </div>
+            <SectionHeader
+              align="center"
+              index="03"
+              label="Contact"
+              title={title}
+              subtitle={invitation}
+              className="mb-10 sm:mb-12"
+            />
 
-              <div className="flex flex-wrap items-center gap-3">
-                {/* Copy Email Button */}
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-border bg-surface-muted/60 hover:bg-white hover:border-accent/50 text-xs font-mono text-primary transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  aria-label="Copy email address to clipboard"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-success" />
-                      <span className="text-success font-medium">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 text-secondary" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+            {/* Email */}
+            <a
+              href={`mailto:${email}`}
+              style={staggerStyle(3)}
+              className="reveal-item group inline-flex max-w-full items-center gap-2 break-all text-xl font-semibold tracking-tight text-primary transition-colors duration-200 hover:text-accent sm:text-3xl lg:text-4xl"
+            >
+              {email}
+              <ArrowUpRight
+                className="h-6 w-6 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-8 sm:w-8"
+                aria-hidden="true"
+              />
+            </a>
 
-                {/* Primary Contact Button (mailto) */}
-                <a
-                  href={`mailto:${email}`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-accent text-white font-mono font-medium text-xs sm:text-sm hover:bg-accent-hover shadow-xs active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{buttonText}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Profiles & Social Links Grid */}
-            <div className="pt-8">
-              <span className="block font-mono text-xs text-secondary mb-4">
-                Find me online:
+            <div style={staggerStyle(4)} className="reveal-item mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address to clipboard"
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 font-mono text-xs text-primary transition-colors duration-200 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {copyState === "copied" ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                    <span className="text-success">Copied</span>
+                  </>
+                ) : copyState === "failed" ? (
+                  <>
+                    <CircleAlert className="h-3.5 w-3.5 text-error" aria-hidden="true" />
+                    <span className="text-error">Copy failed</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                    <span>Copy email</span>
+                  </>
+                )}
+              </button>
+              {/* Announce copy result to screen readers */}
+              <span className="sr-only" aria-live="polite">
+                {copyState === "copied"
+                  ? "Email address copied"
+                  : copyState === "failed"
+                  ? "Couldn't copy the email address"
+                  : ""}
               </span>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {socials.map((social) => {
-                  const PlatformIcon =
-                    social.platform === "GitHub"
-                      ? GithubIcon
-                      : social.platform === "LinkedIn"
-                      ? LinkedinIcon
-                      : TwitterIcon;
-
-                  return (
+            {/* Socials */}
+            {socials.length > 0 && (
+            <ul className="mt-10 flex flex-wrap justify-center gap-3">
+              {socials.map((social, i) => {
+                const Icon = getSocialIcon(social.platform);
+                return (
+                  <li key={social.platform} style={staggerStyle(5 + i)} className="reveal-item">
                     <a
-                      key={social.platform}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between p-4 min-h-[48px] rounded-xl border border-border bg-surface-muted/30 hover:bg-white hover:border-accent/40 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm text-secondary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <PlatformIcon className="h-4 w-4 text-secondary group-hover:text-accent transition-colors" />
-                        <span className="font-mono text-xs font-medium text-primary group-hover:text-accent transition-colors">
-                          {social.platform}
-                        </span>
-                      </div>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 text-secondary/60 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
-                        aria-hidden="true"
-                      />
+                      <Icon className="h-4 w-4" />
+                      {social.platform}
                     </a>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+                  </li>
+                );
+              })}
+            </ul>
+            )}
 
-          {/* Response Time Notice */}
-          <div className="mt-8 text-center">
-            <p className="font-mono text-xs text-secondary/70">
+            <p style={staggerStyle(5 + socials.length)} className="reveal-item mt-10 font-mono text-xs text-secondary">
               Typical response time: within 24–48 hours.
             </p>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

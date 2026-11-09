@@ -1,33 +1,35 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
 import { projectsData } from "@/data/projects";
 import { siteConfig } from "@/data/portfolio";
 import { ProjectItem } from "@/types";
-import { ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   Projects Section Component
+   Projects Section
    ========================================================================
-   Section heading: "Things I've Built"
-   Design inspiration: Minimalist developer portfolio
-   Features:
-   - Clean project cards with large preview images & thin borders
-   - Metadata: creation year, title (Roboto Mono Bold), tags, short description
-   - Direct source code & live demo links
-   - Optional LIVE or WIP badges
-   - Filter pills (All, Live, Works in Progress)
-   - "See All Projects →" link at the bottom
-   - Fully data-driven from `src/data/projects.ts`
+   - Data-driven from src/data/projects.ts
+   - Filter pills (All / Live / WIP)
+   - Cards reveal with a slight stagger as they scroll in
    ======================================================================== */
+
+type Filter = "ALL" | "LIVE" | "WIP";
+
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: "ALL", label: "All" },
+  { value: "LIVE", label: "Live" },
+  { value: "WIP", label: "In progress" },
+];
 
 export interface ProjectsProps {
   title?: string;
   subtitle?: string;
-  badgeText?: string;
   projects?: ProjectItem[];
   allProjectsUrl?: string;
   className?: string;
@@ -35,13 +37,12 @@ export interface ProjectsProps {
 
 export const Projects: React.FC<ProjectsProps> = ({
   title = "Things I've Built",
-  subtitle = "Selected applications, open-source utilities, and algorithmic experiments.",
-  badgeText = "Featured Work",
+  subtitle = "What I'm building right now. More projects on the way.",
   projects = projectsData,
-  allProjectsUrl = siteConfig.socials.find((s) => s.platform === "GitHub")?.url || "https://github.com",
+  allProjectsUrl = siteConfig.socials.find((s) => s.platform === "GitHub")?.url || undefined,
   className,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<"ALL" | "LIVE" | "WIP">("ALL");
+  const [activeFilter, setActiveFilter] = useState<Filter>("ALL");
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "ALL") return projects;
@@ -49,78 +50,72 @@ export const Projects: React.FC<ProjectsProps> = ({
   }, [projects, activeFilter]);
 
   return (
-    <section
-      id="projects"
-      aria-label="Projects and Selected Work"
-      className={cn("py-20 md:py-28 border-t border-border bg-background", className)}
-    >
+    <section id="projects" aria-label="Projects" className={cn("py-16 sm:py-24", className)}>
       <Container>
-        {/* ── Section Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white text-xs font-mono text-secondary mb-4 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span>{badgeText}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-primary">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-4 font-mono text-secondary text-sm sm:text-base leading-relaxed">
-                {subtitle}
-              </p>
-            )}
-          </div>
+        <Reveal group className="mb-12 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
+          <SectionHeader index="02" label="Projects" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
 
-          {/* ── Status Filters (Minimalist Pills) ── */}
-          <div className="flex flex-wrap items-center gap-2 self-start md:self-end">
-            {(["ALL", "LIVE", "WIP"] as const).map((filter) => {
-              const isActive = activeFilter === filter;
+          <div
+            role="group"
+            aria-label="Filter projects by status"
+            style={staggerStyle(3)}
+            className="reveal-item inline-flex self-start rounded-xl border border-border bg-surface p-1 md:self-end"
+          >
+            {FILTERS.map(({ value, label }) => {
+              const isActive = activeFilter === value;
               return (
                 <button
-                  key={filter}
+                  key={value}
                   type="button"
-                  onClick={() => setActiveFilter(filter)}
+                  onClick={() => setActiveFilter(value)}
+                  aria-pressed={isActive}
                   className={cn(
-                    "px-3.5 py-1.5 min-h-[38px] rounded-lg font-mono text-xs transition-colors duration-200 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    "min-h-[36px] cursor-pointer rounded-lg px-3.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                     isActive
-                      ? "bg-primary text-white border-primary"
-                      : "bg-white text-secondary border-border hover:text-primary hover:bg-surface-muted"
+                      ? "bg-primary text-background"
+                      : "text-secondary hover:bg-surface-muted hover:text-primary"
                   )}
                 >
-                  {filter === "ALL" ? "All Projects" : filter}
+                  {label}
                 </button>
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
-        {/* ── Projects Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              priority={index < 2}
-            />
-          ))}
-        </div>
+        {filteredProjects.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border px-6 py-14 text-center text-sm text-secondary">
+            No {FILTERS.find((f) => f.value === activeFilter)!.label.toLowerCase()} projects yet. Check back soon.
+          </p>
+        ) : (
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-6 lg:gap-8",
+              // A single project gets a centered, comfortable width instead of half a grid
+              filteredProjects.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-2xl"
+            )}
+          >
+            {filteredProjects.map((project, index) => (
+              <Reveal key={project.id} delay={(index % 2) * 100}>
+                <ProjectCard project={project} priority={index < 2} />
+              </Reveal>
+            ))}
+          </div>
+        )}
 
-        {/* ── "See All Projects →" Footer Link ── */}
-        <div className="mt-14 sm:mt-16 text-center">
+        {allProjectsUrl && (
+        <div className="mt-14 text-center">
           <a
             href={allProjectsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] font-mono text-sm font-medium text-accent hover:text-accent-hover transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent group"
+            className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span>See All Projects</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+            See all projects on GitHub
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
           </a>
         </div>
+        )}
       </Container>
     </section>
   );

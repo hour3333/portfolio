@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useCallback, useEffect, useMemo } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { siteConfig } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
@@ -11,15 +11,18 @@ import { cn } from "@/lib/utils";
 /* ========================================================================
    Navbar — Responsive Navigation Bar
    ========================================================================
-   Design: Minimal & Clean
-   - Text logo "yourname.dev" on the left (Roboto Mono)
-   - Nav links on the right (Roboto Mono, 400)
-   - Off-white background (#FAFAFA)
-   - Thin bottom border (#E5E5E5)
+   Design: Minimal & Modern
+   - Translucent blurred bar that stays on top while scrolling
+   - Logo (site domain) on the left, links + theme toggle on the right
    - Active section indicator (accent underline)
-   - Subtle hover transitions
    - Responsive mobile menu with smooth open/close
+
+   Links are plain `#section` anchors: smooth scrolling and the offset for
+   this sticky bar come from `scroll-behavior` / `scroll-padding-top` on
+   <html> in globals.css, so the URL hash and back button keep working.
    ======================================================================== */
+
+const logoText = new URL(siteConfig.url).host;
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -77,51 +80,33 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, []);
 
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
-      closeMobileMenu();
-
-      const targetId = href.replace("#", "");
-      const element = document.getElementById(targetId);
-
-      if (element) {
-        const navHeight = 64; // h-16 = 64px
-        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-        const offsetPosition = elementPosition - navHeight;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-      }
-    },
-    [closeMobileMenu]
-  );
-
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full bg-background border-b border-border transition-shadow duration-200",
-        scrolled && "shadow-xs"
+        "sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300",
+        scrolled || mobileMenuOpen
+          ? "border-border bg-background/80 backdrop-blur-md shadow-xs"
+          : "border-transparent bg-transparent"
       )}
     >
       <Container>
         <div className="flex h-16 items-center justify-between">
           {/* ── Text Logo ── */}
-          <Link
-            href="/"
-            className="font-mono text-[15px] font-bold text-primary hover:text-accent transition-colors duration-200"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+          <a
+            href="#home"
+            onClick={closeMobileMenu}
+            className="group inline-flex items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
           >
-            yourname.dev
-          </Link>
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 rounded-[3px] bg-accent transition-transform duration-300 group-hover:rotate-45"
+            />
+            {logoText}
+          </a>
 
           {/* ── Desktop Navigation ── */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7">
+          <div className="flex items-center gap-1 md:gap-6">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-6 lg:gap-7">
             {siteConfig.navItems.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -130,9 +115,9 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative py-1 text-[13px] font-mono tracking-wide transition-colors duration-200",
+                    "relative py-1 text-sm transition-colors duration-200",
                     isActive
                       ? "text-primary"
                       : "text-secondary hover:text-primary"
@@ -141,6 +126,7 @@ export const Navbar: React.FC = () => {
                   {item.label}
                   {/* Active indicator — subtle bottom line */}
                   <span
+                    aria-hidden="true"
                     className={cn(
                       "absolute -bottom-[1px] left-0 h-[1.5px] bg-accent transition-all duration-300 ease-out",
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
@@ -151,10 +137,12 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
+          <ThemeToggle />
+
           {/* ── Mobile Menu Button ── */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((open) => !open)}
             className="flex md:hidden items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg text-secondary hover:text-primary hover:bg-surface-muted transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
@@ -166,6 +154,7 @@ export const Navbar: React.FC = () => {
               <Menu className="h-5 w-5" strokeWidth={1.5} />
             )}
           </button>
+          </div>
         </div>
       </Container>
 
@@ -182,9 +171,11 @@ export const Navbar: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile Menu Panel — `inert` when closed so its links can't be
+          tabbed to or read out while invisible */}
       <div
         id="mobile-nav-panel"
+        inert={!mobileMenuOpen}
         className={cn(
           "fixed top-16 left-0 right-0 bg-background border-b border-border md:hidden transition-all duration-200 ease-out shadow-sm",
           mobileMenuOpen
@@ -193,7 +184,7 @@ export const Navbar: React.FC = () => {
         )}
       >
         <Container>
-          <nav className="flex flex-col py-4 gap-1">
+          <nav aria-label="Mobile" className="flex flex-col py-4 gap-1">
             {siteConfig.navItems.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -202,9 +193,10 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  onClick={closeMobileMenu}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "flex items-center justify-between px-3.5 py-3 rounded-lg text-sm font-mono min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    "flex items-center justify-between px-3.5 py-3 rounded-lg text-base min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                     isActive
                       ? "text-primary bg-surface-muted font-medium"
                       : "text-secondary hover:text-primary hover:bg-surface-muted"
@@ -212,7 +204,7 @@ export const Navbar: React.FC = () => {
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                   )}
                 </a>
               );

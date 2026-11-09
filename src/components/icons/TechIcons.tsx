@@ -139,6 +139,50 @@ export function VscodeIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function DockerIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect x="5" y="8.5" width="3" height="3" />
+      <rect x="8.5" y="8.5" width="3" height="3" />
+      <rect x="12" y="8.5" width="3" height="3" />
+      <rect x="8.5" y="5" width="3" height="3" />
+      <rect x="12" y="5" width="3" height="3" />
+      <path d="M2.5 12h16.5c1 0 1.9-.6 2.3-1.5" />
+      <path d="M2.5 12c.5 4.2 3.6 7 8.2 7 4.7 0 8.1-2.8 9.6-7" />
+    </svg>
+  );
+}
+
+export function FirebaseIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M4.5 18 7 3l3.6 6.8L12.8 5.5 19.5 18 12 22z" />
+      <path d="M4.5 18 10.6 9.8" />
+    </svg>
+  );
+}
+
+export function RailwayIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.4 10h9.6" />
+      <path d="M3 13h11.5" />
+      <path d="M3.9 16h7.6" />
+    </svg>
+  );
+}
+
+export function RenderIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <path d="M9 17v-6.5A2.5 2.5 0 0 1 11.5 8H15" />
+      <circle cx="15" cy="15" r="2" />
+    </svg>
+  );
+}
+
 /**
  * Maps technology names to their corresponding icons.
  */
@@ -156,4 +200,8 @@ export const TECH_ICON_MAP: Record<string, React.FC<React.SVGProps<SVGSVGElement
   Git: GitIcon,
   GitHub: GithubTechIcon,
   "Visual Studio Code": VscodeIcon,
+  Docker: DockerIcon,
+  Firebase: FirebaseIcon,
+  Railway: RailwayIcon,
+  Render: RenderIcon,
 };

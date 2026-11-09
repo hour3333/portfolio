@@ -6,7 +6,6 @@ export interface NavItem {
 export interface SocialLink {
   platform: string;
   url: string;
-  icon: string;
 }
 
 export type ProjectStatus = "LIVE" | "WIP";
@@ -47,9 +46,19 @@ export interface SkillGroup {
 
 export interface PortfolioData {
   name: string;
+  /** Optional nickname, shown in the Hero and Quick facts */
+  nickname?: string;
   title: string;
+  /** Canonical site URL, no trailing slash (e.g. https://example.dev) */
+  url: string;
   bio: string;
-  location: string;
+  /** Optional — leave out to hide location across the site */
+  location?: string;
+  /** Profile photo shown in the Hero. Put the file in /public/images. */
+  photo: {
+    src: string;
+    alt: string;
+  };
   email: string;
   socials: SocialLink[];
   navItems: NavItem[];

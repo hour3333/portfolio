@@ -1,15 +1,17 @@
 import React from "react";
-import { cn } from "@/lib/utils";
+import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   SectionHeader — Reusable Section Title Pattern
-   ========================================================================
-   Provides consistent section title + subtitle layout across all pages.
+   SectionHeader — small mono label ("01 — About") + heading + subtitle
    ======================================================================== */
 
 interface SectionHeaderProps {
   title: string;
   subtitle?: string;
+  /** Section number, e.g. "01" */
+  index?: string;
+  /** Short mono label shown above the title, e.g. "About" */
+  label?: string;
   className?: string;
   align?: "left" | "center";
 }
@@ -17,22 +19,39 @@ interface SectionHeaderProps {
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
   subtitle,
+  index,
+  label,
   className,
-  align = "center",
+  align = "left",
 }) => {
+  const centered = align === "center";
+
   return (
-    <div
-      className={cn(
-        "max-w-2xl mb-12",
-        align === "center" && "mx-auto text-center",
-        className
+    <div className={cn("max-w-2xl mb-12 sm:mb-14", centered && "mx-auto text-center", className)}>
+      {label && (
+        <p
+          style={staggerStyle(0)}
+          className={cn(
+            "reveal-item mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-accent",
+            centered && "justify-center"
+          )}
+        >
+          {index && <span>{index}</span>}
+          <span aria-hidden="true" className="h-px w-8 bg-accent/50" />
+          <span>{label}</span>
+        </p>
       )}
-    >
-      <h2 className="text-3xl font-sans font-bold tracking-tight text-primary">
+      <h2 style={staggerStyle(1)} className="reveal-item text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.1] text-primary">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 font-mono text-secondary text-sm leading-relaxed">
+        <p
+          style={staggerStyle(2)}
+          className={cn(
+            "reveal-item mt-4 text-base sm:text-lg text-secondary leading-relaxed",
+            centered && "max-w-xl mx-auto"
+          )}
+        >
           {subtitle}
         </p>
       )}

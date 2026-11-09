@@ -3,23 +3,18 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { ProjectItem } from "@/types";
-import { Badge } from "@/components/ui/Badge";
 import { GithubIcon } from "@/components/icons/BrandIcons";
-import { ExternalLink, Calendar, Code2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight, Code2 } from "lucide-react";
+import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   ProjectCard — Reusable Project Card Component
+   ProjectCard
    ========================================================================
-   Features:
-   - Large preview image with Next.js Image optimization & graceful fallback
-   - Optional LIVE / WIP status pill
-   - Creation year
-   - Project title (Roboto Mono Bold 700)
-   - Short description (Roboto Mono text-sm text-secondary)
-   - Minimal technology tags
-   - GitHub repository & Live demo links with accessible labels
-   - Clean card styling with thin borders and subtle hover transitions
+   - Preview image with gentle zoom on hover, graceful fallback
+   - Optional LIVE / WIP status chip
+   - Year, title, description, tech tags
+   - Source / live demo links
+   - Card lifts slightly on hover
    ======================================================================== */
 
 export interface ProjectCardProps {
@@ -34,127 +29,103 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   className,
 }) => {
   const [imageError, setImageError] = useState(false);
+  const isLive = project.status === "LIVE";
 
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-xl border border-border bg-white shadow-xs overflow-hidden transition-all duration-300 hover:border-accent/40 hover:shadow-sm",
+        "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg",
         className
       )}
     >
-      {/* ── Large Preview Image ── */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-muted">
+      {/* ── Preview ── */}
+      <div className="relative m-2 mb-0 aspect-[16/10] overflow-hidden rounded-xl bg-surface-muted">
         {!imageError && project.image ? (
           <Image
             src={project.image}
             alt={`${project.title} preview`}
             fill
             priority={priority}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
             onError={() => setImageError(true)}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          /* Fallback minimal visual */
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-            <Code2 className="h-8 w-8 text-secondary/50 mb-2" aria-hidden="true" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-dots p-6 text-center">
+            <Code2 className="mb-2 h-8 w-8 text-secondary" aria-hidden="true" />
             <span className="font-mono text-xs text-secondary">{project.title}</span>
           </div>
         )}
 
-        {/* Status Indicator (LIVE or WIP) */}
         {project.status && (
-          <div className="absolute top-3.5 right-3.5">
+          <span
+            className={cn(
+              "absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-medium backdrop-blur-md",
+              isLive ? "border-success/30 text-success" : "border-warning/30 text-warning"
+            )}
+          >
             <span
-              className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium backdrop-blur-md border shadow-xs transition-colors",
-                project.status === "LIVE"
-                  ? "bg-white/95 text-success border-success/30"
-                  : "bg-white/95 text-[#B87A00] border-[#B87A00]/30"
-              )}
-            >
-              <span
-                className={cn(
-                  "w-1.5 h-1.5 rounded-full",
-                  project.status === "LIVE" ? "bg-success" : "bg-[#B87A00]"
-                )}
-              />
-              {project.status}
-            </span>
-          </div>
+              aria-hidden="true"
+              className={cn("h-1.5 w-1.5 rounded-full", isLive ? "bg-success" : "bg-warning")}
+            />
+            {project.status}
+          </span>
         )}
       </div>
 
-      {/* ── Card Content ── */}
-      <div className="flex flex-1 flex-col p-5 sm:p-7 justify-between">
-        <div>
-          {/* Header: Year & Category meta */}
-          <div className="flex items-center justify-between text-xs font-mono text-secondary mb-2.5">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-secondary/70" aria-hidden="true" />
-              <span>{project.year}</span>
-            </div>
-            {project.featured && (
-              <span className="text-[11px] font-mono text-accent">Featured</span>
-            )}
-          </div>
-
-          {/* Project Title (Roboto Mono Bold 700) */}
-          <h3 className="font-mono font-bold text-lg text-primary tracking-tight group-hover:text-accent transition-colors duration-200 break-words">
-            {project.title}
-          </h3>
-
-          {/* Short Description */}
-          <p className="mt-3 font-mono text-xs sm:text-sm text-secondary leading-relaxed break-words">
-            {project.description}
-          </p>
-
-          {/* Technology Tags */}
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="secondary"
-                className="text-[11px] font-mono font-normal border border-border bg-surface-muted/60 text-secondary hover:text-primary transition-colors"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
+      {/* ── Content ── */}
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="mb-2 flex items-center justify-between font-mono text-xs text-secondary">
+          <span>{project.year}</span>
+          {project.featured && <span className="text-accent">Featured</span>}
         </div>
 
-        {/* ── Action Links (GitHub & Live Demo) ── */}
-        <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 py-2 min-h-[44px] font-mono text-xs text-secondary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-                aria-label={`View ${project.title} source code on GitHub`}
-              >
-                <GithubIcon className="h-4 w-4" />
-                <span>Source</span>
-              </a>
-            )}
+        <h3 className="text-xl font-semibold tracking-tight text-primary transition-colors duration-200 group-hover:text-accent">
+          {project.title}
+        </h3>
 
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 py-2 min-h-[44px] font-mono text-xs text-accent hover:text-accent-hover font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-                aria-label={`View live demo of ${project.title}`}
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>Live Demo</span>
-              </a>
-            )}
-          </div>
+        <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">{project.description}</p>
 
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {project.tags.map((tag, i) => (
+            <li
+              key={tag}
+              style={staggerStyle(i + 2)}
+              className="reveal-item rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-secondary"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        {/* ── Links ── */}
+        <div className="mt-auto flex items-center gap-5 pt-6">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} source code on GitHub`}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <GithubIcon className="h-4 w-4" />
+              Source
+            </a>
+          )}
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View live demo of ${project.title}`}
+              className="inline-flex min-h-[44px] items-center gap-1 rounded text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Live Demo
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
           {!project.link && !project.github && (
-            <span className="font-mono text-xs text-secondary/60">Internal Project</span>
+            <span className="font-mono text-xs text-secondary">Internal project</span>
           )}
         </div>
       </div>
