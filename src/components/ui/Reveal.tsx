@@ -28,6 +28,9 @@ export const Reveal: React.FC<RevealProps> = ({ children, className, delay = 0, 
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // Tell the inline safety-net script (layout.tsx) that reveals are working
+    document.documentElement.setAttribute("data-hydrated", "");
+
     const el = ref.current;
     if (!el) return;
 

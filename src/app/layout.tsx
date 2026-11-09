@@ -22,8 +22,10 @@ const geistMono = Geist_Mono({
  * - applies the saved theme, or the system theme if none was chosen
  *   (and keeps following the system until the visitor picks one)
  * - adds `.js` to <html> so scroll-reveal styles only apply with JS on
+ * - safety net: if React hasn't hydrated within 4s (slow network, failed
+ *   script), removes `.js` so content waiting to be revealed is shown
  */
-const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var m=window.matchMedia("(prefers-color-scheme: dark)");function s(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:null}catch(e){return null}}function a(t){d.setAttribute("data-theme",t);d.style.colorScheme=t}a(s()||(m.matches?"dark":"light"));m.addEventListener("change",function(e){if(!s())a(e.matches?"dark":"light")})})()`;
+const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");var m=window.matchMedia("(prefers-color-scheme: dark)");function s(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:null}catch(e){return null}}function a(t){d.setAttribute("data-theme",t);d.style.colorScheme=t}a(s()||(m.matches?"dark":"light"));m.addEventListener("change",function(e){if(!s())a(e.matches?"dark":"light")});setTimeout(function(){if(!d.hasAttribute("data-hydrated"))d.classList.remove("js")},4000)})()`;
 
 // e.g. "CHOUN LYHOUR (Yuke) — Student & Web Developer"
 const siteTitle = `${siteConfig.name}${siteConfig.nickname ? ` (${siteConfig.nickname})` : ""} — ${siteConfig.title}`;
