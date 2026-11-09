@@ -22,7 +22,8 @@ import { cn } from "@/lib/utils";
    <html> in globals.css, so the URL hash and back button keep working.
    ======================================================================== */
 
-const logoText = new URL(siteConfig.url).host;
+// Site host without the ".vercel.app" suffix, e.g. "fangyuke" (or "fangyuke.dev" on a custom domain)
+const logoText = new URL(siteConfig.url).host.replace(/\.vercel\.app$/, "");
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

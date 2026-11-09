@@ -7,7 +7,8 @@ export const siteConfig: PortfolioData = {
   name: NAME,
   nickname: "Yuke",
   title: "Student & Web Developer",
-  url: "https://fangyuke.dev",
+  // Free Vercel address. Switch to "https://fangyuke.dev" once that domain is registered.
+  url: "https://fangyuke.vercel.app",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
   photo: {
     // Drop your photo at public/images/profile.jpg (portrait, ~1000×1250px works best).

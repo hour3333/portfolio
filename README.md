@@ -1,8 +1,8 @@
-# fangyuke.dev
+# fangyuke
 
 Personal portfolio of **CHOUN LYHOUR** (Yuke), student and web developer.
 
-**Live:** [fangyuke.dev](https://fangyuke.dev)
+**Live:** [fangyuke.vercel.app](https://fangyuke.vercel.app)
 
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
