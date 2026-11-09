@@ -66,10 +66,10 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
   const [failed, setFailed] = useState(false);
 
   return (
-    <figure className={cn("mx-auto w-full max-w-[270px] sm:max-w-[320px] lg:max-w-[340px]", className)}>
+    <figure className={cn("mx-auto w-full max-w-[230px] sm:max-w-[300px] lg:max-w-[340px]", className)}>
       <div className="group relative aspect-[4/5]">
         {/* Glow */}
-        <div aria-hidden="true" className="absolute inset-4 -z-10 rounded-3xl bg-accent/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -inset-12 -z-10 bg-glow" />
 
         {/* Back card: dotted */}
         <div
@@ -106,7 +106,7 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
                 alt={alt}
                 fill
                 priority={priority}
-                sizes="(max-width: 640px) 270px, 340px"
+                sizes="(max-width: 640px) 230px, 340px"
                 onError={() => setFailed(true)}
                 className="object-cover object-[50%_20%]"
               />
@@ -123,17 +123,19 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold tracking-tight text-primary">{name}</p>
               {(handle || title) && (
-                <p className="truncate font-mono text-[11px] text-secondary">
+                <p className="truncate font-mono text-xs text-secondary">
                   {handle && <span className="text-accent">@{handle.toLowerCase()}</span>}
-                  {handle && title && " · "}
-                  {title}
+                  {/* Role is already under the name in the hero text; skip it on narrow cards */}
+                  {title && (
+                    <span className={cn(handle && "hidden sm:inline")}>
+                      {handle && " · "}
+                      {title}
+                    </span>
+                  )}
                 </p>
               )}
             </div>
-            <span className="relative flex h-2.5 w-2.5 shrink-0" title="Online" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-50" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
-            </span>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-success ring-4 ring-success/20" title="Online" aria-hidden="true" />
           </div>
         </div>
 
@@ -146,7 +148,7 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
               aria-hidden="true"
               style={{ animationDelay: BADGE_DELAYS[i] }}
               className={cn(
-                "absolute z-10 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/90 px-3 py-1.5 font-mono text-[11px] text-primary shadow-md backdrop-blur-md animate-float",
+                "absolute z-10 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[11px] sm:px-3 sm:py-1.5 text-primary shadow-md animate-float",
                 BADGE_POSITIONS[i]
               )}
             >
@@ -162,7 +164,7 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
         <figcaption className="mt-12 flex justify-center">
           <a
             href={building.href}
-            className="group inline-flex items-center gap-3 rounded-2xl border border-border bg-surface/80 py-2.5 pl-2.5 pr-4 shadow-md backdrop-blur-md transition-colors duration-200 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="group inline-flex items-center gap-3 rounded-2xl border border-border bg-surface py-2.5 pl-2.5 pr-4 shadow-md transition-colors duration-200 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent">
               <Zap className="h-4 w-4" aria-hidden="true" />

@@ -86,7 +86,7 @@ export const Navbar: React.FC = () => {
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300",
         scrolled || mobileMenuOpen
-          ? "border-border bg-background/80 backdrop-blur-md shadow-xs"
+          ? "border-border bg-background/95 shadow-xs"
           : "border-transparent bg-transparent"
       )}
     >
@@ -96,7 +96,7 @@ export const Navbar: React.FC = () => {
           <a
             href="#home"
             onClick={closeMobileMenu}
-            className="group inline-flex items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
+            className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
           >
             <span
               aria-hidden="true"

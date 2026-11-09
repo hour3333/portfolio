@@ -145,6 +145,12 @@
   background-size: 22px 22px;
 }
 
+/* Soft accent glow. A radial gradient looks like a big blur() but costs
+   almost nothing to draw (large blur filters are expensive on phones). */
+@utility bg-glow {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--c-accent) 28%, transparent), transparent);
+}
+
 /* ========================================================================
    MOTION
    ======================================================================== */

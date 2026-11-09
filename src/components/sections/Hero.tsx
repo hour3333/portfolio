@@ -37,25 +37,25 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       id="home"
       aria-label="Introduction"
-      className={cn("relative isolate overflow-hidden pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20", className)}
+      className={cn("relative isolate overflow-hidden pt-8 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20", className)}
     >
       {/* ── Background texture ── */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,#000_30%,transparent_100%)]" />
-        <div className="absolute left-1/2 top-0 h-[420px] w-[min(900px,120vw)] -translate-x-1/2 -translate-y-1/3 rounded-full bg-accent/15 blur-[120px] dark:bg-accent/20" />
+        <div className="absolute left-1/2 top-0 h-[560px] w-[min(1100px,150vw)] -translate-x-1/2 -translate-y-1/3 bg-glow opacity-60 dark:opacity-80" />
       </div>
 
       <Container>
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-12">
           {/* ── Left: Introduction ── */}
-          <div className="flex flex-col items-start lg:col-span-7">
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
             <h1 className="text-[40px] font-semibold leading-[1.05] tracking-tight text-primary sm:text-6xl lg:text-7xl">
               <span className="bg-linear-to-r from-accent to-indigo-500 bg-clip-text text-transparent dark:to-indigo-300">
                 {name}
               </span>
             </h1>
 
-            <p className="mt-5 font-mono text-sm uppercase tracking-[0.16em] text-secondary animate-fade-in-up animation-delay-100">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-secondary sm:mt-5 sm:text-sm sm:tracking-[0.16em] animate-fade-in-up animation-delay-100">
               {siteConfig.nickname && (
                 <>
                   aka <span className="text-accent">{siteConfig.nickname}</span>
@@ -70,17 +70,17 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
 
             {/* CTAs */}
-            <div className="mt-9 flex flex-wrap items-center gap-3 animate-fade-in-up animation-delay-300">
+            <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-9 sm:w-auto lg:justify-start animate-fade-in-up animation-delay-300">
               <a
                 href="#projects"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-medium text-on-accent shadow-sm transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none bg-accent px-5 py-3 text-sm font-medium text-on-accent shadow-sm transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </a>
               <a
                 href="#contact"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-3 text-sm font-medium text-primary backdrop-blur transition-all duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none border border-border bg-surface px-5 py-3 text-sm font-medium text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Contact Me
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -89,7 +89,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Socials (only links that are filled in) */}
             {visibleSocials.length > 0 && (
-            <ul className="mt-8 flex items-center gap-2 animate-fade-in-up animation-delay-300">
+            <ul className="mt-7 flex items-center justify-center gap-2 lg:justify-start animate-fade-in-up animation-delay-300">
               {visibleSocials.map((social) => {
                 const Icon = getSocialIcon(social.platform);
                 return (
@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.platform}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface/70 text-secondary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface/70 sm:h-10 sm:w-10 text-secondary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </a>
@@ -111,7 +111,8 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* ── Right: Portrait ── */}
-          <div className="lg:col-span-5">
+          {/* Photo comes first on phones so the first screen shows your face + name */}
+          <div className="order-first lg:order-none lg:col-span-5">
             <ProfilePortrait
               src={photo.src}
               alt={photo.alt}

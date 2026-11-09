@@ -60,7 +60,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         {project.status && (
           <span
             className={cn(
-              "absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-surface/90 px-2.5 py-1 font-mono text-[11px] font-medium backdrop-blur-md",
+              "absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-surface px-2.5 py-1 font-mono text-xs font-medium",
               isLive ? "border-success/30 text-success" : "border-warning/30 text-warning"
             )}
           >
@@ -74,7 +74,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       {/* ── Content ── */}
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
         <div className="mb-2 flex items-center justify-between font-mono text-xs text-secondary">
           <span>{project.year}</span>
           {project.featured && <span className="text-accent">Featured</span>}
@@ -91,7 +91,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <li
               key={tag}
               style={staggerStyle(i + 2)}
-              className="reveal-item rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-secondary"
+              className="reveal-item rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-secondary"
             >
               {tag}
             </li>

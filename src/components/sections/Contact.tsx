@@ -62,10 +62,10 @@ export const Contact: React.FC<ContactProps> = ({
   }, [email]);
 
   return (
-    <section id="contact" aria-label="Contact" className={cn("py-16 sm:py-24", className)}>
+    <section id="contact" aria-label="Contact" className={cn("py-12 sm:py-24", className)}>
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
+          <div className="relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-5 py-12 text-center sm:px-12 sm:py-20">
             {/* Texture */}
             <div
               aria-hidden="true"
@@ -73,7 +73,7 @@ export const Contact: React.FC<ContactProps> = ({
             />
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-0 -z-10 h-64 w-[36rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[100px]"
+              className="absolute left-1/2 top-0 -z-10 h-96 w-[48rem] max-w-[150%] -translate-x-1/2 -translate-y-1/2 bg-glow opacity-80"
             />
 
             <SectionHeader
@@ -82,14 +82,14 @@ export const Contact: React.FC<ContactProps> = ({
               label="Contact"
               title={title}
               subtitle={invitation}
-              className="mb-10 sm:mb-12"
+              className="mb-8 sm:mb-12"
             />
 
             {/* Email */}
             <a
               href={`mailto:${email}`}
               style={staggerStyle(3)}
-              className="reveal-item group inline-flex max-w-full items-center gap-2 break-all text-xl font-semibold tracking-tight text-primary transition-colors duration-200 hover:text-accent sm:text-3xl lg:text-4xl"
+              className="reveal-item group inline-flex max-w-full items-center gap-2 break-all py-2 text-xl font-semibold tracking-tight text-primary transition-colors duration-200 hover:text-accent sm:text-3xl lg:text-4xl"
             >
               {email}
               <ArrowUpRight
@@ -103,7 +103,7 @@ export const Contact: React.FC<ContactProps> = ({
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address to clipboard"
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 font-mono text-xs text-primary transition-colors duration-200 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 font-mono text-xs text-primary transition-colors duration-200 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {copyState === "copied" ? (
                   <>
@@ -134,7 +134,7 @@ export const Contact: React.FC<ContactProps> = ({
 
             {/* Socials */}
             {socials.length > 0 && (
-            <ul className="mt-10 flex flex-wrap justify-center gap-3">
+            <ul className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
               {socials.map((social, i) => {
                 const Icon = getSocialIcon(social.platform);
                 return (

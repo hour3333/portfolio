@@ -27,7 +27,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   const centered = align === "center";
 
   return (
-    <div className={cn("max-w-2xl mb-12 sm:mb-14", centered && "mx-auto text-center", className)}>
+    <div className={cn("max-w-2xl mb-8 sm:mb-14", centered && "mx-auto text-center", className)}>
       {label && (
         <p
           style={staggerStyle(0)}

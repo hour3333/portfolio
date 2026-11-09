@@ -50,9 +50,9 @@ export const Projects: React.FC<ProjectsProps> = ({
   }, [projects, activeFilter]);
 
   return (
-    <section id="projects" aria-label="Projects" className={cn("py-16 sm:py-24", className)}>
+    <section id="projects" aria-label="Projects" className={cn("py-12 sm:py-24", className)}>
       <Container>
-        <Reveal group className="mb-12 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
+        <Reveal group className="mb-8 flex flex-col justify-between gap-5 sm:mb-14 sm:gap-6 md:flex-row md:items-end">
           <SectionHeader index="02" label="Projects" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
 
           <div
@@ -70,7 +70,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                   onClick={() => setActiveFilter(value)}
                   aria-pressed={isActive}
                   className={cn(
-                    "min-h-[36px] cursor-pointer rounded-lg px-3.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    "min-h-[44px] cursor-pointer rounded-lg px-4 sm:min-h-[36px] sm:px-3.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                     isActive
                       ? "bg-primary text-background"
                       : "text-secondary hover:bg-surface-muted hover:text-primary"

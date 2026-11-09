@@ -7,8 +7,11 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-border">
       <Container className="flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
-        <p className="font-mono text-xs text-secondary">
-          © {siteConfig.name} · Built with Next.js &amp; Tailwind CSS
+        <p className="text-center font-mono text-xs text-secondary sm:text-left">
+          {/* Two tidy lines on phones, one line from sm up */}
+          <span className="block sm:inline">© {siteConfig.name}</span>
+          <span aria-hidden="true" className="hidden sm:inline"> · </span>
+          <span className="block sm:inline">Built with Next.js &amp; Tailwind CSS</span>
         </p>
 
         {visibleSocials.length > 0 && (
