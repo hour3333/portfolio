@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -14,4 +15,8 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MDX is only imported (src/content/**), never used as a route, so
+// pageExtensions stays at the default.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

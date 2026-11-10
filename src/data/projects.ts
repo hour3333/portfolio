@@ -21,5 +21,13 @@ export const projectsData: ProjectItem[] = [
     // Illustration, not a screenshot — replace with a real screenshot any time.
     image: "/images/projects/trading-bot.jpg",
     featured: true,
+    details: true,
   },
 ];
+
+/** Projects with a detail page at /projects/<id> */
+export const detailProjects = projectsData.filter((project) => project.details);
+
+export function getProject(id: string): ProjectItem | undefined {
+  return projectsData.find((project) => project.id === id);
+}
