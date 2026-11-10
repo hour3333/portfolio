@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useCallback, useEffect, useMemo } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -25,7 +27,19 @@ import { cn } from "@/lib/utils";
 // Site host without the ".vercel.app" suffix, e.g. "fangyuke" (or "fangyuke.dev" on a custom domain)
 const logoText = new URL(siteConfig.url).host.replace(/\.vercel\.app$/, "");
 
+/**
+ * Link to a homepage section ("#about").
+ * On the homepage it stays a plain same-page anchor (smooth scroll, no
+ * reload, even when the URL has ?fbclid=… from Facebook). On other pages
+ * (/projects/…, 404) it becomes a client-side link to "/#about".
+ */
+type SectionLinkProps = Omit<React.ComponentProps<"a">, "href"> & { hash: string; onHome: boolean };
+
+const SectionLink: React.FC<SectionLinkProps> = ({ hash, onHome, ...props }) =>
+  onHome ? <a href={hash} {...props} /> : <Link href={`/${hash}`} {...props} />;
+
 export const Navbar: React.FC = () => {
+  const onHome = usePathname() === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -93,8 +107,9 @@ export const Navbar: React.FC = () => {
       <Container>
         <div className="flex h-16 items-center justify-between">
           {/* ── Text Logo ── */}
-          <a
-            href="/#home"
+          <SectionLink
+            hash="#home"
+            onHome={onHome}
             onClick={closeMobileMenu}
             className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
           >
@@ -103,7 +118,7 @@ export const Navbar: React.FC = () => {
               className="h-2.5 w-2.5 rounded-[3px] bg-accent transition-transform duration-300 group-hover:rotate-45"
             />
             {logoText}
-          </a>
+          </SectionLink>
 
           {/* ── Desktop Navigation ── */}
           <div className="flex items-center gap-1 md:gap-6">
@@ -113,9 +128,10 @@ export const Navbar: React.FC = () => {
               const isActive = activeSection === sectionId;
 
               return (
-                <a
+                <SectionLink
                   key={item.label}
-                  href={`/${item.href}`}
+                  hash={item.href}
+                  onHome={onHome}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "relative py-1 text-sm transition-colors duration-200",
@@ -133,7 +149,7 @@ export const Navbar: React.FC = () => {
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     )}
                   />
-                </a>
+                </SectionLink>
               );
             })}
           </nav>
@@ -191,9 +207,10 @@ export const Navbar: React.FC = () => {
               const isActive = activeSection === sectionId;
 
               return (
-                <a
+                <SectionLink
                   key={item.label}
-                  href={`/${item.href}`}
+                  hash={item.href}
+                  onHome={onHome}
                   onClick={closeMobileMenu}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
@@ -207,7 +224,7 @@ export const Navbar: React.FC = () => {
                   {isActive && (
                     <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                   )}
-                </a>
+                </SectionLink>
               );
             })}
           </nav>

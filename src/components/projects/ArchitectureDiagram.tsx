@@ -16,13 +16,14 @@ const PARTS = [
   },
   {
     title: "Python worker",
-    subtitle: "Sandboxed",
+    subtitle: "Restricted helper",
     items: ["Gold API prices", "RSS news", "Gemini AI"],
   },
 ];
 
 export const ArchitectureDiagram: React.FC = () => (
-  <figure role="img" aria-label="How the trading bot is built" className="my-8">
+  // No role="img": that would hide the boxes' lists from screen readers
+  <figure aria-labelledby="architecture-caption" className="my-8">
     {/* items-stretch: equal-height boxes in the row, so they line up */}
     <div className="flex flex-col items-stretch gap-2 sm:flex-row">
       {PARTS.map((part, i) => (
@@ -45,6 +46,8 @@ export const ArchitectureDiagram: React.FC = () => (
         </React.Fragment>
       ))}
     </div>
-    <figcaption className="mt-3 text-center text-xs text-secondary">Docker packages it all for Railway.</figcaption>
+    <figcaption id="architecture-caption" className="mt-3 text-center text-xs text-secondary">
+      How it fits together: Telegram, the C++20 core and the Python worker. Docker packages it all for Railway.
+    </figcaption>
   </figure>
 );
