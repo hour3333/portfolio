@@ -21,6 +21,8 @@ export interface ProjectItem {
   status?: ProjectStatus;
   image: string;
   featured?: boolean;
+  /** Has a detail page: true means src/content/projects/<id>.mdx exists */
+  details?: boolean;
 }
 
 export interface ExperienceItem {
