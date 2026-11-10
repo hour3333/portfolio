@@ -23,7 +23,8 @@ const PARTS = [
 
 export const ArchitectureDiagram: React.FC = () => (
   <figure role="img" aria-label="How the trading bot is built" className="my-8">
-    <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+    {/* items-stretch: equal-height boxes in the row, so they line up */}
+    <div className="flex flex-col items-stretch gap-2 sm:flex-row">
       {PARTS.map((part, i) => (
         <React.Fragment key={part.title}>
           {i > 0 && (
