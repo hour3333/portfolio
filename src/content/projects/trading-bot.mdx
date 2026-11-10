@@ -1,1 +1,24 @@
-## MDX_SMOKE
+import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+
+## What it does
+
+A private Telegram bot that keeps an eye on **gold (XAU/USD)** and **Bitcoin** for me. I can ask it for the latest prices and a technical analysis, and it messages me on its own when important gold news comes out or when a practice trading setup appears, with **Gemini AI** explaining what it all means in plain language. It's **paper-only**: it never connects to a broker and never places a real trade, so it's a safe way to learn how markets move.
+
+## Key features
+
+- **Live prices** for gold and Bitcoin, always showing where the data came from and how fresh it is.
+- **Technical analysis**: moving averages (EMA/SMA), RSI, MACD, ATR, support and resistance, and trend.
+- **AI explanations**: Gemini turns indicators and headlines into a short summary. Only public market data and news are sent to it, never private messages.
+- **News alerts** from gold-related news feeds, sorted by impact and rate-limited so it never spams.
+- **Backtesting**: replays past market data on a virtual $10,000 balance, with simulated fees and slippage, to see how a strategy would have done.
+- **Safety by design**: only approved Telegram users can use it, the paper-only mode can't be switched off, and tokens and keys are never written to logs.
+
+## How it's built
+
+<ArchitectureDiagram />
+
+The main program is written in **C++20**. It talks to Telegram, runs the schedule that checks the market every few minutes, validates every signal against risk rules (for example, a minimum risk-to-reward ratio), and saves everything in **SQLite**.
+
+Anything that calls an outside service (gold prices, news feeds and Gemini) runs in a separate, sandboxed **Python** worker. The C++ program starts it directly without a shell, talks to it in a strict, versioned JSON format with size limits and timeouts, and gives it only the keys it needs. If the Python and C++ indicator results disagree, no signal is sent.
+
+It's still a work in progress: gold signals stay on **WAIT** until a reliable source of 5-minute gold price data is connected.
