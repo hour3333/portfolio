@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import { detailProjects, getProject } from "@/data/projects";
+import { siteConfig } from "@/data/portfolio";
 
 /* ========================================================================
    Project detail page — /projects/<id>
@@ -16,6 +18,37 @@ import { detailProjects, getProject } from "@/data/projects";
 
 export function generateStaticParams() {
   return detailProjects.map((project) => ({ id: project.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/projects/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const project = getProject(id);
+  if (!project?.details) return {};
+
+  const url = `/projects/${project.id}`;
+  const images = project.image ? [{ url: project.image, alt: `${project.title} preview` }] : undefined;
+
+  return {
+    title: project.title,
+    description: project.description,
+    // The root layout's canonical is "/"; without this, Google would treat this page as a copy of the homepage
+    alternates: { canonical: url },
+    // openGraph is replaced (not merged) per segment, so it's restated in full
+    openGraph: {
+      type: "article",
+      url,
+      siteName: `${siteConfig.name} Portfolio`,
+      title: project.title,
+      description: project.description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images,
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[id]">) {

@@ -94,7 +94,7 @@ export const Navbar: React.FC = () => {
         <div className="flex h-16 items-center justify-between">
           {/* ── Text Logo ── */}
           <a
-            href="#home"
+            href="/#home"
             onClick={closeMobileMenu}
             className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
           >
@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
               return (
                 <a
                   key={item.label}
-                  href={item.href}
+                  href={`/${item.href}`}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "relative py-1 text-sm transition-colors duration-200",
@@ -193,7 +193,7 @@ export const Navbar: React.FC = () => {
               return (
                 <a
                   key={item.label}
-                  href={item.href}
+                  href={`/${item.href}`}
                   onClick={closeMobileMenu}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(

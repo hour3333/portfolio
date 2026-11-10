@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ProjectItem } from "@/types";
 import { GithubIcon } from "@/components/icons/BrandIcons";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
 import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
@@ -100,6 +101,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* ── Links ── */}
         <div className="mt-auto flex items-center gap-5 pt-6">
+          {project.details && (
+            <Link
+              href={`/projects/${project.id}`}
+              aria-label={`Read more about ${project.title}`}
+              className="group/more inline-flex min-h-[44px] items-center gap-1 rounded text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Read more
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/more:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          )}
           {project.github && (
             <a
               href={project.github}
@@ -124,7 +135,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           )}
-          {!project.link && !project.github && (
+          {!project.link && !project.github && !project.details && (
             <span className="font-mono text-xs text-secondary">Internal project</span>
           )}
         </div>
