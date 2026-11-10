@@ -23,8 +23,9 @@ function projectIdFrom(pathname: string): string | null {
 export function proxy(request: NextRequest) {
   const id = projectIdFrom(request.nextUrl.pathname);
   if (id !== null && PROJECT_IDS.has(id)) return NextResponse.next();
-  // No route exists at this path, so Next.js renders the 404 page with status 404
-  return NextResponse.rewrite(new URL("/404", request.url));
+  // Rewrite to a path with no route, so the not-found page renders with status 404.
+  // Not "/404": on Vercel that's a real static page and would be served as a 200.
+  return NextResponse.rewrite(new URL("/project-not-found", request.url));
 }
 
 export const config = {
