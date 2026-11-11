@@ -245,8 +245,8 @@
   animation: orbit-spin var(--orbit-duration, 40s) linear infinite;
 }
 
-.orbit-slow { --orbit-duration: 40s; }
-.orbit-slower { --orbit-duration: 60s; }
+.orbit-slow { --orbit-duration: 60s; }
+.orbit-slower { --orbit-duration: 90s; }
 .orbit-reverse { animation-direction: reverse; }
 
 .orbit:hover .orbit-spin {
