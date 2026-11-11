@@ -29,6 +29,7 @@ export const siteConfig: PortfolioData = {
   navItems: [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
+    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
@@ -39,17 +40,19 @@ export const visibleSocials = siteConfig.socials.filter((social) => social.url.t
 
 export const sampleProjects: ProjectItem[] = projectsData;
 
+// Your jobs, newest first. Shown in the Experience section.
+// `period` and `location` are optional: leave them out to hide them.
 export const sampleExperiences: ExperienceItem[] = [
   {
-    id: "exp-1",
-    role: "Senior Frontend Engineer",
-    company: "Tech Innovations Inc.",
-    period: "2023 - Present",
+    id: "spp-it",
+    role: "IT",
+    company: "SPP",
+    // period: "2025 - Present",
     description: [
-      "Led the migration of enterprise client portal to Next.js App Router.",
-      "Optimized Core Web Vitals resulting in 40% faster initial load time.",
+      "Networking: help set up and maintain the office network and internet connection.",
+      "CCTV: install and look after security camera systems.",
     ],
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    technologies: ["Networking", "CCTV"],
   },
 ];
 
@@ -83,5 +86,10 @@ export const sampleSkills: SkillGroup[] = [
     category: "Cloud & Deployment",
     description: "Hosting, databases, and shipping apps to the web.",
     skills: ["Firebase", "Railway", "Render"],
+  },
+  {
+    category: "Networking & Security",
+    description: "Hands-on IT work: keeping networks and cameras running.",
+    skills: ["Networking", "CCTV"],
   },
 ];

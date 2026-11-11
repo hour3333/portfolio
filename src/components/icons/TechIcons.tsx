@@ -1,4 +1,5 @@
 import React from "react";
+import { Cctv, Network } from "lucide-react";
 
 /* ========================================================================
    TechIcons — Minimalist vector icons for skill technologies
@@ -204,4 +205,7 @@ export const TECH_ICON_MAP: Record<string, React.FC<React.SVGProps<SVGSVGElement
   Firebase: FirebaseIcon,
   Railway: RailwayIcon,
   Render: RenderIcon,
+  // No brand logo for these, so they use simple line icons
+  Networking: Network,
+  CCTV: Cctv,
 };

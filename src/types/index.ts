@@ -30,7 +30,8 @@ export interface ExperienceItem {
   role: string;
   company: string;
   location?: string;
-  period: string;
+  /** e.g. "2025 - Present" — optional, hidden when left out */
+  period?: string;
   description: string[];
   technologies?: string[];
 }

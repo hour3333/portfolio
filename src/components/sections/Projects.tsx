@@ -53,7 +53,7 @@ export const Projects: React.FC<ProjectsProps> = ({
     <section id="projects" aria-label="Projects" className={cn("py-12 sm:py-24", className)}>
       <Container>
         <Reveal group className="mb-8 flex flex-col justify-between gap-5 sm:mb-14 sm:gap-6 md:flex-row md:items-end">
-          <SectionHeader index="02" label="Projects" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
+          <SectionHeader index="03" label="Projects" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
 
           <div
             role="group"
