@@ -53,9 +53,7 @@ export const Experience: React.FC<ExperienceProps> = ({
                     <div>
                       <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-primary">
                         <Briefcase className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                        {job.role}
-                        <span className="font-normal text-secondary">at</span>
-                        {job.company}
+                        {`${job.role} ${job.company}`}
                       </h3>
                       {job.location && (
                         <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">

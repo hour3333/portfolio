@@ -85,7 +85,7 @@ export const About: React.FC<AboutProps> = ({
     { label: "Role", value: siteConfig.title },
     // Current job, from sampleExperiences (newest first)
     ...(sampleExperiences[0]
-      ? [{ label: "Work", value: `${sampleExperiences[0].role} at ${sampleExperiences[0].company}` }]
+      ? [{ label: "Work", value: `${sampleExperiences[0].role} ${sampleExperiences[0].company}` }]
       : []),
     { label: "Focus", value: "Web development" },
   ],
