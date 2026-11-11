@@ -3,7 +3,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Highlights } from "@/components/sections/Highlights";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
@@ -21,10 +20,11 @@ export default function HomePage() {
       {/* ── 3. Experience (jobs timeline) ── */}
       <Experience />
 
-      {/* ── 4. Projects Section ── */}
-      <Projects />
-
-      {/* ── 5. Contact Section ── */}
+      {/* ── 4. Contact Section ── */}
+      {/* Projects section removed from the homepage; the featured project is
+          reached from the Hero button and the Highlights "Latest build" tile.
+          To bring it back: import Projects from "@/components/sections/Projects",
+          render <Projects /> here, and re-add the nav link in data/portfolio.ts. */}
       <Contact />
     </div>
   );

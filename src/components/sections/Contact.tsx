@@ -78,7 +78,7 @@ export const Contact: React.FC<ContactProps> = ({
 
             <SectionHeader
               align="center"
-              index="04"
+              index="03"
               label="Contact"
               title={title}
               subtitle={invitation}

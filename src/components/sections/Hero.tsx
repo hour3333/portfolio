@@ -1,9 +1,11 @@
 import React from "react";
+import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
 import { siteConfig, visibleSocials } from "@/data/portfolio";
+import { detailProjects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 /* ========================================================================
@@ -33,6 +35,13 @@ export const Hero: React.FC<HeroProps> = ({
   photo = siteConfig.photo,
   className,
 }) => {
+  // Main button opens the featured project's page (there's no Projects section
+  // on the homepage); falls back to About if no project has a page.
+  const featured = detailProjects.find((p) => p.featured) ?? detailProjects[0];
+  const primaryCta = featured
+    ? { href: `/projects/${featured.id}`, label: "View My Project" }
+    : { href: "#about", label: "About Me" };
+
   return (
     <section
       id="home"
@@ -71,13 +80,13 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* CTAs */}
             <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-9 sm:w-auto lg:justify-start animate-fade-in-up animation-delay-300">
-              <a
-                href="#projects"
+              <Link
+                href={primaryCta.href}
                 className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none bg-accent px-5 py-3 text-sm font-medium text-on-accent shadow-sm transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                View Projects
+                {primaryCta.label}
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </a>
+              </Link>
               <a
                 href="#contact"
                 className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none border border-border bg-surface px-5 py-3 text-sm font-medium text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
