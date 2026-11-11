@@ -6,6 +6,7 @@ import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
 import { siteConfig, visibleSocials } from "@/data/portfolio";
 import { detailProjects } from "@/data/projects";
+import { qrSvg } from "@/lib/qr";
 import { cn } from "@/lib/utils";
 
 /* ========================================================================
@@ -13,7 +14,8 @@ import { cn } from "@/lib/utils";
    ========================================================================
    - Dot-grid texture fading out from the top + soft accent glow
    - Left: big name, role, short intro, two CTAs, socials
-   - Right: ProfilePortrait (tilted photo cards)
+   - Right: ProfilePortrait (tilted photo cards); click it to flip to the
+     ID card from siteConfig.idCard (its QR is built here, on the server)
    The <h1> and portrait are not animated so they paint immediately (LCP).
    ======================================================================== */
 
@@ -41,6 +43,12 @@ export const Hero: React.FC<HeroProps> = ({
   const primaryCta = featured
     ? { href: `/projects/${featured.id}`, label: "View My Project" }
     : { href: "#about", label: "About Me" };
+
+  const idCard = siteConfig.idCard && {
+    ...siteConfig.idCard,
+    url: siteConfig.url,
+    qr: qrSvg(siteConfig.url),
+  };
 
   return (
     <section
@@ -128,6 +136,7 @@ export const Hero: React.FC<HeroProps> = ({
               name={name}
               title={role}
               handle={siteConfig.nickname}
+              idCard={idCard}
               priority
             />
           </div>

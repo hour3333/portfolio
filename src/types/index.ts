@@ -63,6 +63,13 @@ export interface PortfolioData {
     alt: string;
   };
   email: string;
+  /** Back of the hero photo card (click the photo to flip it) */
+  idCard?: {
+    role: string;
+    idNumber: string;
+    /** A few skills shown as chips — keep it short (about 5) */
+    skills: string[];
+  };
   socials: SocialLink[];
   navItems: NavItem[];
 }

@@ -18,6 +18,13 @@ export const siteConfig: PortfolioData = {
     alt: `Portrait of ${NAME}`,
   },
   email: "chounlyhour13@gmail.com",
+  // The ID card on the back of the hero photo (visitors click the photo to flip it).
+  // Its QR code always opens `url` above.
+  idCard: {
+    role: "IT Support & Software Developer",
+    idNumber: "YUKE-2026",
+    skills: ["Networking", "CCTV", "C++", "Python", "React"],
+  },
   // Paste your profile links below. A link left empty ("") is hidden
   // everywhere on the site, so there are never broken links.
   socials: [
