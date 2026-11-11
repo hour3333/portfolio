@@ -11,8 +11,9 @@ export const siteConfig: PortfolioData = {
   url: "https://fangyuke.vercel.app",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
   photo: {
-    // Drop your photo at public/images/profile.jpg (portrait, ~1000×1250px works best).
-    // Until then, an initials placeholder is shown.
+    // Either a file in public/images ("/images/profile.jpg") or a direct
+    // image link ("https://…/photo.jpg"). Portrait, ~1000×1250px works best.
+    // If it fails to load, an initials placeholder is shown.
     src: "/images/profile.jpg",
     alt: `Portrait of ${NAME}`,
   },

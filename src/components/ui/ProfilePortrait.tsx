@@ -106,6 +106,9 @@ export const ProfilePortrait: React.FC<ProfilePortraitProps> = ({
                 alt={alt}
                 fill
                 priority={priority}
+                // Photo pasted as a web link (https://…): load it straight from
+                // that site, so any host works without next.config remotePatterns.
+                unoptimized={/^https?:\/\//.test(src)}
                 sizes="(max-width: 640px) 230px, 340px"
                 onError={() => setFailed(true)}
                 className="object-cover object-[50%_20%]"
