@@ -17,6 +17,7 @@ import { cn, staggerStyle } from "@/lib/utils";
    - Data-driven from src/data/projects.ts
    - Filter pills (All / Live / WIP)
    - Cards reveal with a slight stagger as they scroll in
+   - Used as the /projects page (titleAs="h1"); not on the homepage
    ======================================================================== */
 
 type Filter = "ALL" | "LIVE" | "WIP";
@@ -32,6 +33,9 @@ export interface ProjectsProps {
   subtitle?: string;
   projects?: ProjectItem[];
   allProjectsUrl?: string;
+  /** Section number shown above the title, e.g. "03" (none on its own page) */
+  index?: string;
+  titleAs?: "h1" | "h2";
   className?: string;
 }
 
@@ -40,6 +44,8 @@ export const Projects: React.FC<ProjectsProps> = ({
   subtitle = "What I'm building right now. More projects on the way.",
   projects = projectsData,
   allProjectsUrl = siteConfig.socials.find((s) => s.platform === "GitHub")?.url || undefined,
+  index,
+  titleAs = "h2",
   className,
 }) => {
   const [activeFilter, setActiveFilter] = useState<Filter>("ALL");
@@ -53,7 +59,7 @@ export const Projects: React.FC<ProjectsProps> = ({
     <section id="projects" aria-label="Projects" className={cn("py-12 sm:py-24", className)}>
       <Container>
         <Reveal group className="mb-8 flex flex-col justify-between gap-5 sm:mb-14 sm:gap-6 md:flex-row md:items-end">
-          <SectionHeader index="03" label="Projects" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
+          <SectionHeader index={index} label="Projects" title={title} subtitle={subtitle} titleAs={titleAs} className="mb-0 sm:mb-0" />
 
           <div
             role="group"

@@ -19,37 +19,48 @@ import { cn } from "@/lib/utils";
    - Active section indicator (accent underline)
    - Responsive mobile menu with smooth open/close
 
-   Links are plain `#section` anchors: smooth scrolling and the offset for
-   this sticky bar come from `scroll-behavior` / `scroll-padding-top` on
-   <html> in globals.css, so the URL hash and back button keep working.
+   Section links are plain `#section` anchors: smooth scrolling and the
+   offset for this sticky bar come from `scroll-behavior` /
+   `scroll-padding-top` on <html> in globals.css, so the URL hash and back
+   button keep working. Page links ("/projects") are normal client links,
+   active on that page and anything under it.
    ======================================================================== */
 
 // Site host without the ".vercel.app" suffix, e.g. "fangyuke" (or "fangyuke.dev" on a custom domain)
 const logoText = new URL(siteConfig.url).host.replace(/\.vercel\.app$/, "");
 
 /**
- * Link to a homepage section ("#about").
- * On the homepage it stays a plain same-page anchor (smooth scroll, no
- * reload, even when the URL has ?fbclid=… from Facebook). On other pages
- * (/projects/…, 404) it becomes a client-side link to "/#about".
+ * Nav link: a homepage section ("#about") or a page ("/projects").
+ * A section link stays a plain same-page anchor on the homepage (smooth
+ * scroll, no reload, even when the URL has ?fbclid=… from Facebook); on
+ * other pages it becomes a client-side link to "/#about".
  */
 type SectionLinkProps = Omit<React.ComponentProps<"a">, "href"> & { hash: string; onHome: boolean };
 
-const SectionLink: React.FC<SectionLinkProps> = ({ hash, onHome, ...props }) =>
-  onHome ? <a href={hash} {...props} /> : <Link href={`/${hash}`} {...props} />;
+const SectionLink: React.FC<SectionLinkProps> = ({ hash, onHome, ...props }) => {
+  if (!hash.startsWith("#")) return <Link href={hash} {...props} />;
+  return onHome ? <a href={hash} {...props} /> : <Link href={`/${hash}`} {...props} />;
+};
 
 export const Navbar: React.FC = () => {
-  const onHome = usePathname() === "/";
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // Extract section IDs from navItems for the active section tracker
   const sectionIds = useMemo(
-    () => siteConfig.navItems.map((item) => item.href.replace("#", "")),
+    () => siteConfig.navItems.filter((item) => item.href.startsWith("#")).map((item) => item.href.slice(1)),
     []
   );
 
   const activeSection = useActiveSection(sectionIds, 80);
+
+  /** Section links: the section in view (homepage). Page links: that page or below it. */
+  const isActiveItem = (href: string) =>
+    href.startsWith("#")
+      ? activeSection === href.slice(1)
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   // Track scroll position for subtle shadow on scroll
   useEffect(() => {
@@ -124,15 +135,14 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-1 md:gap-6">
           <nav aria-label="Primary" className="hidden md:flex items-center gap-6 lg:gap-7">
             {siteConfig.navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
+              const isActive = isActiveItem(item.href);
 
               return (
                 <SectionLink
                   key={item.label}
                   hash={item.href}
                   onHome={onHome}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={isActive ? (item.href.startsWith("#") ? "location" : "page") : undefined}
                   className={cn(
                     "relative py-1 text-sm transition-colors duration-200",
                     isActive
@@ -203,8 +213,7 @@ export const Navbar: React.FC = () => {
         <Container>
           <nav aria-label="Mobile" className="flex flex-col py-4 gap-1">
             {siteConfig.navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
+              const isActive = isActiveItem(item.href);
 
               return (
                 <SectionLink
@@ -212,7 +221,7 @@ export const Navbar: React.FC = () => {
                   hash={item.href}
                   onHome={onHome}
                   onClick={closeMobileMenu}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={isActive ? (item.href.startsWith("#") ? "location" : "page") : undefined}
                   className={cn(
                     "flex items-center justify-between px-3.5 py-3 rounded-lg text-base min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                     isActive

@@ -14,6 +14,8 @@ interface SectionHeaderProps {
   label?: string;
   className?: string;
   align?: "left" | "center";
+  /** Heading level: "h2" in homepage sections, "h1" when it's the page's main title */
+  titleAs?: "h1" | "h2";
 }
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
@@ -23,6 +25,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   label,
   className,
   align = "left",
+  titleAs: Title = "h2",
 }) => {
   const centered = align === "center";
 
@@ -41,9 +44,9 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           <span>{label}</span>
         </p>
       )}
-      <h2 style={staggerStyle(1)} className="reveal-item text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.1] text-primary">
+      <Title style={staggerStyle(1)} className="reveal-item text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.1] text-primary">
         {title}
-      </h2>
+      </Title>
       {subtitle && (
         <p
           style={staggerStyle(2)}

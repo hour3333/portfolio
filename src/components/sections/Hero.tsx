@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
 import { siteConfig, visibleSocials } from "@/data/portfolio";
-import { detailProjects } from "@/data/projects";
 import { qrSvg } from "@/lib/qr";
 import { cn } from "@/lib/utils";
 
@@ -37,12 +36,8 @@ export const Hero: React.FC<HeroProps> = ({
   photo = siteConfig.photo,
   className,
 }) => {
-  // Main button opens the featured project's page (there's no Projects section
-  // on the homepage); falls back to About if no project has a page.
-  const featured = detailProjects.find((p) => p.featured) ?? detailProjects[0];
-  const primaryCta = featured
-    ? { href: `/projects/${featured.id}`, label: "View My Project" }
-    : { href: "#about", label: "About Me" };
+  // Projects live on their own page, not in a homepage section
+  const primaryCta = { href: "/projects", label: "View Projects" };
 
   const idCard = siteConfig.idCard && {
     ...siteConfig.idCard,

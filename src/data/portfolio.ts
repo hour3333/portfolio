@@ -37,6 +37,8 @@ export const siteConfig: PortfolioData = {
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
+    // A separate page (not a homepage section)
+    { label: "Projects", href: "/projects" },
     { label: "Contact", href: "#contact" },
   ],
 };

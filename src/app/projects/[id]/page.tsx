@@ -62,11 +62,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[id]"
   return (
     <Container size="sm" className="py-12 sm:py-20">
       <Link
-        href="/"
+        href="/projects"
         className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to home
+        Back to projects
       </Link>
 
       <header className="mt-8">

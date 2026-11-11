@@ -21,10 +21,8 @@ export default function HomePage() {
       <Experience />
 
       {/* ── 4. Contact Section ── */}
-      {/* Projects section removed from the homepage; the featured project is
-          reached from the Hero button and the Highlights "Latest build" tile.
-          To bring it back: import Projects from "@/components/sections/Projects",
-          render <Projects /> here, and re-add the nav link in data/portfolio.ts. */}
+      {/* Projects are on their own page (/projects, linked from the nav and the
+          Hero button), not on the homepage. */}
       <Contact />
     </div>
   );
