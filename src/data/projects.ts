@@ -23,6 +23,30 @@ export const projectsData: ProjectItem[] = [
     featured: true,
     details: true,
   },
+  {
+    id: "portfolio",
+    title: "Personal Portfolio",
+    year: "2026",
+    description:
+      "This website. Built with Next.js, React and TypeScript: light and dark theme with a circle transition, a flippable ID card with a real QR code, live GitHub stats, a spinning tech orbit and smooth page transitions.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    link: "https://fangyuke.vercel.app",
+    github: "https://github.com/hour3333/portfolio",
+    status: "LIVE",
+    image: "/images/projects/portfolio.jpg",
+  },
+  {
+    id: "cambodia-trip-planner",
+    title: "Chhnorng – Cambodia Trip Planner",
+    year: "2026",
+    description:
+      "A bilingual (English / Khmer) trip planner for Cambodia. A 4-step wizard builds a trip by length, group, budget and interests, with a transport guide (train, flights, vans, boats, tuk-tuks), a USD / Riel budget calculator, a province map and a packing checklist.",
+    tags: ["React", "Vite", "Tailwind CSS", "JavaScript", "GitHub Pages"],
+    link: "https://hour3333.github.io/cambodia-trip-planner/",
+    github: "https://github.com/hour3333/cambodia-trip-planner",
+    status: "LIVE",
+    image: "/images/projects/cambodia-trip-planner.jpg",
+  },
 ];
 
 /** Projects with a detail page at /projects/<id> */
