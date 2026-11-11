@@ -13,8 +13,10 @@ import { cn, staggerStyle } from "@/lib/utils";
    ========================================================================
    - Preview image with gentle zoom on hover, graceful fallback
    - Optional LIVE / WIP status chip
-   - Year, title, description, tech tags
-   - Source / live demo links
+   - Year, title, tech tags
+   - Project with a detail page: the whole card links there and the long
+     description is left out (it lives on the detail page instead)
+   - Otherwise: description + source / live demo links
    - Card lifts slightly on hover
    ======================================================================== */
 
@@ -31,11 +33,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
   const isLive = project.status === "LIVE";
+  const detailHref = project.details ? `/projects/${project.id}` : undefined;
 
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg",
         className
       )}
     >
@@ -82,10 +85,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
 
         <h3 className="text-xl font-semibold tracking-tight text-primary transition-colors duration-200 group-hover:text-accent">
-          {project.title}
+          {detailHref ? (
+            // after: stretches this link over the whole card, so a click anywhere opens the detail page
+            <Link
+              href={detailHref}
+              className="after:absolute after:inset-0 after:z-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent"
+            >
+              {project.title}
+            </Link>
+          ) : (
+            project.title
+          )}
         </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">{project.description}</p>
+        {!detailHref && (
+          <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">{project.description}</p>
+        )}
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag, i) => (
@@ -101,15 +116,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* ── Links ── */}
         <div className="mt-auto flex items-center gap-5 pt-6">
-          {project.details && (
-            <Link
-              href={`/projects/${project.id}`}
-              aria-label={`Read more about ${project.title}`}
-              className="group/more inline-flex min-h-[44px] items-center gap-1 rounded text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          {detailHref && (
+            // Visual cue only: the title link already covers the whole card
+            <span
+              aria-hidden="true"
+              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-accent"
             >
-              Read more
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/more:translate-x-0.5" aria-hidden="true" />
-            </Link>
+              View details
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
           )}
           {project.github && (
             <a
@@ -117,7 +132,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} source code on GitHub`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              // relative z-10: stays clickable above the card-wide detail link
+              className="relative z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <GithubIcon className="h-4 w-4" />
               Source
@@ -129,7 +145,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View live demo of ${project.title}`}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="relative z-10 inline-flex min-h-[44px] items-center gap-1 rounded text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Live Demo
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
