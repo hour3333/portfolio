@@ -52,6 +52,8 @@ export interface PortfolioData {
   /** Optional nickname, shown in the Hero and Quick facts */
   nickname?: string;
   title: string;
+  /** Roles typed one after another under your name in the Hero */
+  roles?: string[];
   /** Canonical site URL, no trailing slash (e.g. https://example.dev) */
   url: string;
   bio: string;

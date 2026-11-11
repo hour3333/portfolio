@@ -24,7 +24,7 @@ interface Stat {
 
 function StatTile({ stat, className }: { stat: Stat; className?: string }) {
   return (
-    <div className={cn("flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-6", className)}>
+    <div className={cn("spotlight relative flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-6", className)}>
       <dt className="order-2 mt-1 text-sm font-medium text-primary">{stat.label}</dt>
       <dd className="order-1 text-3xl font-semibold tracking-tight text-accent tabular-nums sm:text-4xl">
         {stat.value}

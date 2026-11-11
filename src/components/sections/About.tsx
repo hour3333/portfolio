@@ -60,7 +60,7 @@ function Tile({
 }) {
   return (
     <Reveal delay={delay} className={className}>
-      <div className="h-full rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-7">
+      <div className="spotlight relative h-full rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-7">
         <h3 className="mb-4 flex items-center gap-2 font-mono text-xs font-normal uppercase tracking-[0.14em] text-secondary">
           <Icon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           {label}

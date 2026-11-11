@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
+import { Spotlight } from "@/components/common/Spotlight";
 import { siteConfig } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -108,6 +109,8 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Mouse-following glow on `.spotlight` cards */}
+        <Spotlight />
         {/* Vercel Web Analytics — enable it in the Vercel dashboard's Analytics tab */}
         <Analytics />
       </body>

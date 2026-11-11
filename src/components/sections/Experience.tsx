@@ -48,7 +48,7 @@ export const Experience: React.FC<ExperienceProps> = ({
               />
 
               <Reveal delay={i * 80}>
-                <article className="rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-7">
+                <article className="spotlight relative rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-7">
                   <header className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                     <div>
                       <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-primary">

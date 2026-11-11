@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
+import { TypingRoles } from "@/components/ui/TypingRoles";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
 import { siteConfig, visibleSocials } from "@/data/portfolio";
 import { qrSvg } from "@/lib/qr";
@@ -74,7 +75,8 @@ export const Hero: React.FC<HeroProps> = ({
                   <span aria-hidden="true" className="mx-2">·</span>
                 </>
               )}
-              {role}
+              {/* Roles typed one after another (siteConfig.roles); falls back to the plain title */}
+              {siteConfig.roles?.length ? <TypingRoles roles={siteConfig.roles} className="text-primary" /> : role}
             </p>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-secondary sm:text-lg animate-fade-in-up animation-delay-200">

@@ -7,6 +7,8 @@ export const siteConfig: PortfolioData = {
   name: NAME,
   nickname: "Yuke",
   title: "Student & Web Developer",
+  // Typed one by one under your name on the homepage (first one shows first)
+  roles: ["IT Support", "Software Developer", "Network & CCTV", "Web Developer", "Student"],
   // Free Vercel address. Switch to "https://fangyuke.dev" once that domain is registered.
   url: "https://fangyuke.vercel.app",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
