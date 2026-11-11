@@ -235,6 +235,46 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
+/* Endless tech logo row (sections/TechMarquee.tsx): the row is drawn
+   twice, so sliding by half its width loops seamlessly */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Page transitions (layout.tsx <ViewTransition update="page">): the old
+   page fades up and out, the new one rises in. The group itself doesn't
+   resize-animate, so pages of different heights never stretch. */
+::view-transition-group(.page) {
+  animation: none;
+}
+
+::view-transition-old(.page) {
+  animation: page-out 160ms ease-out both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 380ms var(--ease-out-expo) 80ms both;
+}
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: none;
+  }
+}
+
 .animation-delay-100 { animation-delay: 100ms; }
 .animation-delay-200 { animation-delay: 200ms; }
 .animation-delay-300 { animation-delay: 300ms; }

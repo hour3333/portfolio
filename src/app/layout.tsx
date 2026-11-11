@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -5,6 +6,7 @@ import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
 import { Spotlight } from "@/components/common/Spotlight";
+import { ScrollUI } from "@/components/common/ScrollUI";
 import { siteConfig } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -107,8 +109,15 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          {/* Page change = a React transition: the content fades/slides (`.page` in globals.css) */}
+          <ViewTransition default="none" update="page">
+            {children}
+          </ViewTransition>
+        </main>
         <Footer />
+        {/* Reading progress bar + back-to-top button */}
+        <ScrollUI />
         {/* Mouse-following glow on `.spotlight` cards */}
         <Spotlight />
         {/* Vercel Web Analytics — enable it in the Vercel dashboard's Analytics tab */}
