@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
+import { BearBuddy } from "@/components/common/BearBuddy";
 import { siteConfig } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -108,6 +109,8 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Bao, the little bear peeking from the bottom corner */}
+        <BearBuddy />
         {/* Vercel Web Analytics — enable it in the Vercel dashboard's Analytics tab */}
         <Analytics />
       </body>
