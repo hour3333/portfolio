@@ -188,39 +188,6 @@
   animation: ring-spin 10s linear infinite;
 }
 
-/* Bao the bear (components/common/BearBuddy.tsx) */
-@keyframes bear-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
-
-@keyframes bear-bob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(-1.5deg); }
-}
-
-@keyframes bear-wave {
-  0%, 100% { transform: rotate(0deg); }
-  20%, 60% { transform: rotate(-28deg); }
-  40%, 80% { transform: rotate(8deg); }
-}
-
-.animate-bear-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bear-blink 4.5s ease-in-out infinite;
-}
-
-.animate-bear-bob {
-  animation: bear-bob 3.2s ease-in-out infinite;
-}
-
-.animate-bear-wave {
-  transform-box: fill-box;
-  transform-origin: 50% 90%;
-  animation: bear-wave 1.1s ease-in-out;
-}
-
 .animation-delay-100 { animation-delay: 100ms; }
 .animation-delay-200 { animation-delay: 200ms; }
 .animation-delay-300 { animation-delay: 300ms; }
