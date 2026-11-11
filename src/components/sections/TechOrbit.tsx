@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollRotate } from "@/components/ui/ScrollRotate";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
 import { siteConfig, sampleSkills } from "@/data/portfolio";
 import { cn, staggerStyle } from "@/lib/utils";
@@ -11,12 +12,14 @@ import { cn, staggerStyle } from "@/lib/utils";
    TechOrbit — your tech logos circling your photo, like planets
    ========================================================================
    - Built from sampleSkills (data/portfolio.ts): add a skill, it joins
-   - One ring of round logos turning around your photo (siteConfig.photo)
-   - Each logo counter-turns, so it always stays upright
-   - Hover a logo for its name; hover the orbit to pause it
+   - One ring of round logos around your photo (siteConfig.photo)
+   - The ring turns as you scroll (ScrollRotate sets --orbit-angle):
+     scroll down = forward, up = back, stop = still
+   - Each logo turns back by the same angle, so it always stays upright
+   - Hover a logo for its name
    - Sized in cqw (% of the orbit's width), so it scales evenly; on phones
      the orbit uses the full screen width for room
-   - Reduced motion: no turning (global rule in globals.css)
+   - Reduced motion: no turning
    How a logo is placed: rotate(angle) → move out by the ring radius →
    rotate back, so it sits on the ring facing upright.
    ======================================================================== */
@@ -38,7 +41,7 @@ function Logo({ skill, angle }: { skill: string; angle: number }) {
       }}
     >
       {/* Counter-turn: undoes the ring's rotation so the logo stays upright */}
-      <div className="orbit-spin orbit-slow orbit-reverse group/logo relative h-full w-full">
+      <div className="orbit-turn group/logo relative h-full w-full" style={{ transform: "rotate(calc(var(--orbit-angle, 0deg) * -1))" }}>
         <div className="flex h-full w-full items-center justify-center rounded-full border border-border bg-surface text-accent shadow-md transition-all duration-200 group-hover/logo:scale-110 group-hover/logo:border-accent/60 group-hover/logo:shadow-lg">
           {Icon ? (
             <Icon className="h-[45%] w-[45%]" aria-hidden="true" />
@@ -87,7 +90,7 @@ export const TechOrbit: React.FC<{ className?: string }> = ({ className }) => {
           </Reveal>
 
           {/* ── Orbit (full width on phones, for room) ── */}
-          <div className="orbit @container relative -mx-4 aspect-square w-[calc(100%+2rem)] sm:mx-auto sm:w-full sm:max-w-[540px]">
+          <ScrollRotate turns={1} className="@container relative -mx-4 aspect-square w-[calc(100%+2rem)] sm:mx-auto sm:w-full sm:max-w-[540px]">
             {/* Glow */}
             <div aria-hidden="true" className="absolute inset-[10%] -z-10 rounded-full bg-glow opacity-90" />
 
@@ -119,13 +122,13 @@ export const TechOrbit: React.FC<{ className?: string }> = ({ className }) => {
               </div>
             </div>
 
-            {/* Turning ring of logos */}
-            <ul aria-label="Technologies I use" className="orbit-spin orbit-slow absolute inset-0">
+            {/* Ring of logos, turned by scrolling */}
+            <ul aria-label="Technologies I use" className="orbit-turn absolute inset-0" style={{ transform: "rotate(var(--orbit-angle, 0deg))" }}>
               {skills.map((skill, i) => (
                 <Logo key={skill} skill={skill} angle={(360 / skills.length) * i - 90} />
               ))}
             </ul>
-          </div>
+          </ScrollRotate>
         </div>
       </Container>
     </section>

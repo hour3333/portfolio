@@ -235,22 +235,12 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
-/* Tech orbit (sections/TechOrbit.tsx): rings spin, each logo spins the
-   other way at the same speed so it stays upright. Hover pauses all. */
-@keyframes orbit-spin {
-  to { transform: rotate(360deg); }
-}
-
-.orbit-spin {
-  animation: orbit-spin var(--orbit-duration, 40s) linear infinite;
-}
-
-.orbit-slow { --orbit-duration: 60s; }
-.orbit-slower { --orbit-duration: 90s; }
-.orbit-reverse { animation-direction: reverse; }
-
-.orbit:hover .orbit-spin {
-  animation-play-state: paused;
+/* Tech orbit (sections/TechOrbit.tsx): the ring and its logos follow
+   --orbit-angle (set while scrolling); the short transition smooths out
+   scroll steps so the turn glides instead of jumping. */
+.orbit-turn {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 /* Page transitions (layout.tsx <ViewTransition update="page">): the old
