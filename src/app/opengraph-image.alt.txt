@@ -1,1 +1,1 @@
-Homepage of CHOUN LYHOUR (Yuke), Student & Web Developer: name, short bio and portrait photo
+Share card for CHOUN LYHOUR (Yuke), IT Support & Software Developer: name, skills (C++, Python, React, Networking, CCTV), portrait photo card and the link fangyuke.vercel.app
