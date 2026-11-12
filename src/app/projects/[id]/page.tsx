@@ -26,6 +26,9 @@ import { cn } from "@/lib/utils";
    - Previous / next project cards at the bottom
    ======================================================================== */
 
+// Only these pages exist; any other /projects/<id> is a 404 (static export)
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return detailProjects.map((project) => ({ id: project.id }));
 }

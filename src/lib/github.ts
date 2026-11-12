@@ -1,10 +1,9 @@
-import { cacheLife } from "next/cache";
-
 /* ========================================================================
    GitHub stats for the Highlights strip
    ========================================================================
-   Public data only (no token). Cached for a day, so the site makes at most
-   a handful of GitHub API calls per day — well under the 60/hour limit.
+   Public data only (no token). Fetched once per build (the site is a static
+   export), so the numbers update whenever the site is rebuilt — a daily
+   scheduled rebuild keeps them fresh.
    ======================================================================== */
 
 export interface GitHubStats {
@@ -25,11 +24,8 @@ interface GitHubRepo {
   language: string | null;
 }
 
-/** Throws if GitHub can't be reached — errors are not cached, so it retries next time. */
+/** Throws if GitHub can't be reached. */
 async function fetchGitHubStats(username: string): Promise<GitHubStats> {
-  "use cache";
-  cacheLife("days");
-
   const headers = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-site" };
   const [userRes, reposRes] = await Promise.all([
     fetch(`https://api.github.com/users/${username}`, { headers }),

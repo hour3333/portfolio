@@ -28,8 +28,9 @@ import { cn } from "@/lib/utils";
    active on that page and anything under it.
    ======================================================================== */
 
-// Site host without the ".vercel.app" suffix, e.g. "fangyuke" (or "fangyuke.dev" on a custom domain)
-const logoText = new URL(siteConfig.url).host.replace(/\.vercel\.app$/, "");
+// Site name from the address: "fangyuke.my-portlio.workers.dev" → "fangyuke"
+// (a custom domain like "fangyuke.dev" is shown in full)
+const logoText = new URL(siteConfig.url).host.replace(/(\.[a-z0-9-]+)?\.(workers|pages)\.dev$|\.vercel\.app$/, "");
 
 /**
  * Nav link: a homepage section ("#about") or a page ("/projects").

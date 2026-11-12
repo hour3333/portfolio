@@ -2,6 +2,9 @@ import { MetadataRoute } from "next";
 import { siteConfig } from "@/data/portfolio";
 import { detailProjects } from "@/data/projects";
 
+// Made once at build time (the site is a static export)
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {

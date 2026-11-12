@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
@@ -123,8 +122,6 @@ export default function RootLayout({
         <CommandPalette />
         {/* Mouse-following glow on `.spotlight` cards */}
         <Spotlight />
-        {/* Vercel Web Analytics — enable it in the Vercel dashboard's Analytics tab */}
-        <Analytics />
       </body>
     </html>
   );

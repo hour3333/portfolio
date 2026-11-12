@@ -30,15 +30,15 @@ This is the website you're on right now: my personal portfolio. It shows who I a
 <ArchitectureDiagram
   parts={[
     { title: "My data", subtitle: "Simple TypeScript files", items: ["About me & roles", "Experience & skills", "Projects (+ MDX pages)"] },
-    { title: "Next.js 16", subtitle: "React 19 + Tailwind CSS", items: ["Pages made on the server", "GitHub stats, cached daily", "QR code made on the server"] },
-    { title: "Vercel", subtitle: "Hosting", items: ["New version on every push", "Fast pages worldwide", "Visitor analytics"] },
+    { title: "Next.js 16", subtitle: "React 19 + Tailwind CSS", items: ["Pages made at build time", "GitHub stats, rebuilt daily", "QR code made at build time"] },
+    { title: "Cloudflare", subtitle: "Hosting", items: ["New version on every push", "Fast pages worldwide", "Plain files, no server"] },
   ]}
-  caption="How it fits together: I edit the data, Next.js turns it into pages, and Vercel puts them online."
+  caption="How it fits together: I edit the data, Next.js turns it into pages, and Cloudflare puts them online."
 />
 
 The site is built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS**. All my information (roles, experience, skills, projects) lives in a few data files, so updating the site usually means changing one line, not a whole page. Project pages like this one are written in **MDX**, which is Markdown that can include React components such as the boxes above.
 
-Most of the page is made on the server, so it arrives ready to read and needs very little JavaScript. The GitHub stats are fetched on the server and cached for a day, so the site stays fast and never hits GitHub's limits. Every time I push to GitHub, **Vercel** builds and publishes the new version in under a minute.
+Every page is made ahead of time as a plain file, so it arrives ready to read and needs very little JavaScript. The GitHub stats are fetched while the site is built, and the site rebuilds itself once a day to keep them fresh. Every time I push to GitHub, it's built and published on **Cloudflare** automatically.
 
 ## Made for everyone
 

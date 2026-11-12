@@ -8,9 +8,9 @@ import path from "node:path";
    plain text and works out:
      · how long it takes to read (~200 words a minute, at least 1)
      · the list of `## ` headings, with the same ids the MDX page gives them
-   fs.readFileSync is a "predictable value" under cacheComponents, so the
-   result is baked into the static page at build time (no "use cache"
-   needed). If the file can't be read, the page just shows less.
+   It runs at build time (the site is a static export), so the result is
+   baked into each project page. If the file can't be read, the page just
+   shows less.
    ======================================================================== */
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "projects");

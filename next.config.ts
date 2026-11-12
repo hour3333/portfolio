@@ -2,9 +2,13 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Built as plain files (out/) and hosted on Cloudflare Pages: no server at runtime.
+  // Pages, images and the GitHub stats are made at build time; a daily rebuild
+  // keeps the stats fresh. (Cache Components / partial prefetching are off:
+  // Next.js can't use them with a static export.)
+  output: "export",
+  // Static hosting has no image resizer, so images are served as they are
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
