@@ -4,6 +4,7 @@ import { Highlights } from "@/components/sections/Highlights";
 import { TechOrbit } from "@/components/sections/TechOrbit";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
@@ -24,9 +25,10 @@ export default function HomePage() {
       {/* ── 3. Experience (jobs timeline) ── */}
       <Experience />
 
-      {/* ── 4. Contact Section ── */}
-      {/* Projects are on their own page (/projects, linked from the nav and the
-          Hero button), not on the homepage. */}
+      {/* ── 4. Projects (also on their own page, /projects) ── */}
+      <Projects index="03" />
+
+      {/* ── 5. Contact Section ── */}
       <Contact />
     </div>
   );
