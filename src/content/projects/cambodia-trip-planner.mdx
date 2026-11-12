@@ -3,51 +3,63 @@ import { StatGrid } from "@/components/projects/StatGrid";
 
 ## What it does
 
-**Chhnorng** (ឆ្នង) is a trip planner for people visiting **Cambodia**. You answer four quick questions, and it builds a day-by-day plan: what to see in the morning, afternoon and evening, a local dish to try, how to get there, and roughly what each day costs. Everything can be read in **English** or **Khmer** with one tap.
+**Cambodia Odyssey** is a trip planner for people visiting Cambodia's three best-known areas: the temples of **Siem Reap**, the capital **Phnom Penh**, and the beaches and islands of **Preah Sihanouk**. You choose where to go, how many days, your pace, budget and interests, and it builds a day-by-day plan with things to do, how to travel between provinces, where to stay and roughly what it all costs.
 
 You can try it here: [hour3333.github.io/cambodia-trip-planner](https://hour3333.github.io/cambodia-trip-planner/)
 
 {/* Counted from the GitHub repo (main branch, November 2026). Update when the code grows. */}
 <StatGrid
   items={[
-    { value: "8", label: "Destinations" },
-    { value: "5", label: "Ways to travel" },
-    { value: "2", label: "Languages" },
-    { value: "3.4k", label: "Lines of code" },
+    { value: "3", label: "Provinces" },
+    { value: "29", label: "Things to do" },
+    { value: "7", label: "Travel routes" },
+    { value: "2.7k", label: "Lines of TypeScript" },
   ]}
 />
 
-## Key features
+## Four pages
 
-- **4-step trip wizard**: trip length (a weekend, a week, a full explore, or any number of days), who's going and the budget, what you like (temples, islands, nature, food, adventure, culture), and how you like to travel.
-- **Day-by-day plan**: each day has a morning, afternoon and evening plan, a dish to try, transport and a cost. You can print it or save it as a PDF.
-- **Transport guide**: the real ways to get around Cambodia, from the Royal Railway train and domestic flights to VIP vans, island speedboats and PassApp / Grab tuk-tuks, with prices and tips.
-- **Budget calculator**: sliders for days, people, hotel, food, transport and activities. It shows the total in **US dollars** and **Khmer Riel** ($1 ≈ 4,100 ៛).
-- **Province map**: a drawn map of Cambodia that highlights places like Siem Reap, Phnom Penh, Kampot, Kep, Koh Rong and Mondulkiri.
-- **Culture tips and packing list**: temple dress code, paying with Bakong / KHQR, SIM cards, and a checklist you can tick off.
+The app has four pages, with tabs at the top on a computer and at the bottom on a phone.
+
+- **Plan**: the trip form, your day-by-day plan and a budget breakdown.
+- **Provinces**: a guide to each province, with sights, local food, tips and a photo gallery. A **"Plan a trip here"** button fills in the form for that province.
+- **Transport**: the real ways to travel between provinces, such as the VIP bus, domestic flights, the Royal Railway train, the overnight sleeper bus and the island speedboat, each with time, price and a booking tip.
+- **Tips**: visas, money (US dollars and Riel), the best time of year to go, and temple etiquette.
+
+## Planning a trip
+
+- **Where**: pick any of the three provinces.
+- **How long**: 1 to 30 days, with quick buttons for a weekend, 1, 2 or 3 weeks.
+- **Pace**: Relaxed (two activities a day), Balanced (three) or Packed (every slot filled, even on travel days).
+- **Budget**: Budget, Comfort or Luxury. This sets the hotel and food costs.
+- **Interests**: temples, food, beaches, nature, history, and arts & culture.
+- **Travellers**: how many people are going, so the costs are for the whole group.
+
+Each day has a morning, afternoon and evening, a place to stay, and travel on the days you move to a new province. The total cost can be shown in **US dollars** or **Khmer Riel** with one click, and the plan can be printed or saved as a PDF.
 
 ## How a plan is made
 
-1. You pick the length of the trip. If it matches a ready-made plan (a weekend, a week or a long trip), you get that plan.
-2. For any other length, the planner picks places that fit your interests: temples lead to Siem Reap, beaches to Koh Rong, nature to Mondulkiri, food and culture to Phnom Penh.
-3. It then fills the days from a bank of hand-written day plans, so every day is something a real traveller could do.
-4. The summary at the top says how many provinces the trip covers and that it fits your group, budget and travel style.
+1. The provinces you chose are put in route order: Siem Reap, then Phnom Penh, then Preah Sihanouk.
+2. Your days are shared between them based on how much there is to see in each, with at least one day per province.
+3. On the first day in a new province, the morning is spent travelling, using a real route from the transport guide.
+4. Each free slot is filled with an activity that matches your interests, and the same activity is never used twice in one stay. When nothing fits, the slot is left as free time instead of being filled with something made up.
+5. Finally it adds up hotels, food, transport and activities for the whole group.
 
 ## How it's built
 
 <ArchitectureDiagram
   parts={[
-    { title: "Trip data", subtitle: "Plain JavaScript files", items: ["Places & day plans", "Transport & prices", "English & Khmer text"] },
-    { title: "React app", subtitle: "Runs in the browser", items: ["Trip wizard", "Plan builder", "Budget calculator & map"] },
+    { title: "Trip data", subtitle: "TypeScript files", items: ["Provinces & guides", "Activities & photos", "Transport routes & prices"] },
+    { title: "React app", subtitle: "Runs in the browser", items: ["Trip form", "Plan builder", "Budget & province guides"] },
     { title: "GitHub Pages", subtitle: "Free hosting", items: ["Built by GitHub Actions", "New version on every push"] },
   ]}
   caption="How it fits together: the data and the app are built with Vite, and GitHub publishes the result."
 />
 
-It's a **React 19** app built with **Vite** and styled with **Tailwind CSS**. There is no server and no database: all the places, prices and translations live in data files, so the whole site loads once and then works instantly.
+It's a **React** app written in **TypeScript**, built with **Vite** and styled with **Tailwind CSS**. There is no server and no database: all the provinces, activities, prices and photos live in the app itself, so once it has loaded, everything works instantly.
 
 Every time I push to GitHub, a **GitHub Actions** workflow builds the app and publishes it to **GitHub Pages** automatically.
 
-## Two languages
+## What changed in this version
 
-All text on the site, from buttons to day plans, is stored in English and Khmer side by side. Switching language changes the whole page at once, without reloading.
+The first version tried to cover the whole country. This version focuses on **three provinces** and covers them properly: a full guide and real photos for each, a smarter plan builder that shares out the days and respects your pace, and a simpler design with four clear pages.

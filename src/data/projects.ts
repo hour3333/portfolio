@@ -38,15 +38,15 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "cambodia-trip-planner",
-    title: "Chhnorng – Cambodia Trip Planner",
+    title: "Cambodia Odyssey – Trip Planner",
     year: "2026",
     description:
-      "A bilingual (English / Khmer) trip planner for Cambodia. A 4-step wizard builds a trip by length, group, budget and interests, with a transport guide (train, flights, vans, boats, tuk-tuks), a USD / Riel budget calculator, a province map and a packing checklist.",
-    tags: ["React", "Vite", "Tailwind CSS", "JavaScript", "GitHub Pages"],
+      "A trip planner for Siem Reap, Phnom Penh and Preah Sihanouk. Pick your days, pace, budget and interests, and it builds a day-by-day plan with transport, places to stay and a cost estimate in US dollars or Riel. Also has a guide for each province, a transport guide and travel tips.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "GitHub Pages"],
     link: "https://hour3333.github.io/cambodia-trip-planner/",
     github: "https://github.com/hour3333/cambodia-trip-planner",
     status: "LIVE",
-    image: "/images/projects/cambodia-trip-planner.jpg",
+    image: "/images/projects/cambodia-odyssey.jpg",
     details: true,
   },
 ];
