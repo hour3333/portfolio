@@ -7,6 +7,7 @@ import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
 import { Spotlight } from "@/components/common/Spotlight";
 import { ScrollUI } from "@/components/common/ScrollUI";
+import { CommandPalette } from "@/components/common/CommandPalette";
 import { siteConfig } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -118,6 +119,8 @@ export default function RootLayout({
         <Footer />
         {/* Reading progress bar + back-to-top button */}
         <ScrollUI />
+        {/* Quick search: ⌘K / Ctrl K, "/" or the Navbar search button */}
+        <CommandPalette />
         {/* Mouse-following glow on `.spotlight` cards */}
         <Spotlight />
         {/* Vercel Web Analytics — enable it in the Vercel dashboard's Analytics tab */}

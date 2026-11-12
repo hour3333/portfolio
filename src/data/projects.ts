@@ -57,3 +57,21 @@ export const detailProjects = projectsData.filter((project) => project.details);
 export function getProject(id: string): ProjectItem | undefined {
   return projectsData.find((project) => project.id === id);
 }
+
+/**
+ * The projects before and after `id` among those with a detail page.
+ * Wraps around (the last one's "next" is the first). Null when there is
+ * no other detail page to link to.
+ */
+export function getAdjacentProjects(
+  id: string
+): { previous: ProjectItem; next: ProjectItem } | null {
+  const index = detailProjects.findIndex((project) => project.id === id);
+  const count = detailProjects.length;
+  if (index === -1 || count < 2) return null;
+
+  return {
+    previous: detailProjects[(index - 1 + count) % count],
+    next: detailProjects[(index + 1) % count],
+  };
+}

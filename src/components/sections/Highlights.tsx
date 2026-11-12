@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig, sampleSkills } from "@/data/portfolio";
 import { getGitHubStats, githubUsername } from "@/lib/github";
 import { cn } from "@/lib/utils";
+import { CountUp } from "@/components/ui/CountUp";
 
 /* ========================================================================
    Highlights — a compact stats strip under the Hero
@@ -14,6 +15,8 @@ import { cn } from "@/lib/utils";
    Projects aren't shown on the homepage; they live on /projects.
    Sits right under the Hero (often above the fold), so it uses the CSS
    fade-in instead of <Reveal>, which would keep it hidden until hydration.
+   Numbers count up with <CountUp> once they scroll into view (the HTML
+   still holds the real value; the "since" year counts up its last 12 years).
    ======================================================================== */
 
 interface Stat {
@@ -27,7 +30,7 @@ function StatTile({ stat, className }: { stat: Stat; className?: string }) {
     <div className={cn("spotlight relative flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-6", className)}>
       <dt className="order-2 mt-1 text-sm font-medium text-primary">{stat.label}</dt>
       <dd className="order-1 text-3xl font-semibold tracking-tight text-accent tabular-nums sm:text-4xl">
-        {stat.value}
+        <CountUp value={stat.value} />
       </dd>
       {stat.caption && (
         <dd className="order-3 mt-2 font-mono text-xs leading-relaxed text-secondary">{stat.caption}</dd>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { SearchButton } from "@/components/common/CommandPalette";
 import { siteConfig } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
    - Logo (site domain) on the left, links + theme toggle on the right
    - Active section indicator (accent underline)
    - Responsive mobile menu with smooth open/close
+   - Search button opens the command palette (pill on desktop, icon on phones)
 
    Section links are plain `#section` anchors: smooth scrolling and the
    offset for this sticky bar come from `scroll-behavior` /
@@ -163,6 +165,10 @@ export const Navbar: React.FC = () => {
               );
             })}
           </nav>
+
+          {/* ── Search: opens the command palette (⌘K / Ctrl K / "/") ── */}
+          <SearchButton variant="pill" className="hidden md:inline-flex" />
+          <SearchButton variant="icon" className="md:hidden" />
 
           <ThemeToggle />
 
