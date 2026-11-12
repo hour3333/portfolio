@@ -2,7 +2,7 @@
 
 Personal portfolio of **CHOUN LYHOUR** (Yuke), student and web developer.
 
-**Live:** [fangyuke.my-portlio.workers.dev](https://fangyuke.my-portlio.workers.dev)
+**Live:** [fangyuke.pages.dev](https://fangyuke.pages.dev)
 
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
@@ -26,7 +26,7 @@ Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 | Framework | Next.js 16, React 19, TypeScript |
 | Styling | Tailwind CSS 4, Geist Sans / Geist Mono |
 | Icons | lucide-react + custom SVG icons |
-| Hosting | Cloudflare Workers, static files (auto-deploys from `main`, rebuilt daily) |
+| Hosting | Cloudflare Pages, static files (auto-deploys from `main`, rebuilt daily) |
 
 ## Project structure
 
@@ -75,9 +75,9 @@ A social link with an empty `url` is hidden everywhere on the site.
 
 ## Deployment
 
-The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes plain files to `out/`, and [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) serves them (settings in `wrangler.jsonc`). A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`, and once a day so the GitHub stats stay fresh.
+The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes plain files to `out/`, and [Cloudflare Pages](https://developers.cloudflare.com/pages/) serves them (settings in `wrangler.jsonc`). The old address, fangyuke.my-portlio.workers.dev, redirects to it (`cloudflare/redirect/`). A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`, and once a day so the GitHub stats stay fresh.
 
-To deploy by hand: `npm run build && npx wrangler deploy`.
+To deploy by hand: `npm run build && npx wrangler pages deploy`.
 
 ```bash
 git add .

@@ -1,16 +1,10 @@
-// Cloudflare Workers config: hosts the static export (out/) as plain files.
-// Build with `npm run build`, then deploy with `npx wrangler deploy`.
+// Cloudflare Pages config: hosts the static export (out/) at fangyuke.pages.dev.
+// Build with `npm run build`, then deploy with `npx wrangler pages deploy`.
+// Pages serves /projects → projects.html and out/404.html (with a 404 status)
+// for unknown addresses.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fangyuke",
-  "compatibility_date": "2026-11-10",
-  "assets": {
-    "directory": "./out",
-    // /projects → projects.html, /projects/portfolio → projects/portfolio.html
-    "html_handling": "auto-trailing-slash",
-    // Unknown addresses get out/404.html with a real 404 status
-    "not_found_handling": "404-page"
-  },
-  // Turn off the workers.dev preview URLs for each version; keep the main one
-  "preview_urls": false
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-11-10"
 }

@@ -30,7 +30,7 @@ export const projectsData: ProjectItem[] = [
     description:
       "This website. Built with Next.js, React and TypeScript: light and dark theme with a circle transition, a flippable ID card with a real QR code, live GitHub stats, a tech orbit that turns as you scroll and smooth page transitions.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Cloudflare"],
-    link: "https://fangyuke.my-portlio.workers.dev",
+    link: "https://fangyuke.pages.dev",
     github: "https://github.com/hour3333/portfolio",
     status: "LIVE",
     image: "/images/projects/portfolio.jpg",

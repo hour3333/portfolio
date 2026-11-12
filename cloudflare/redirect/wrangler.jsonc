@@ -1,0 +1,11 @@
+// The site's first Cloudflare address, fangyuke.my-portlio.workers.dev, now
+// sends visitors to fangyuke.pages.dev (same path), so old links keep working.
+// Deploy (only needed if this file or index.js changes):
+//   npx wrangler deploy -c cloudflare/redirect/wrangler.jsonc
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "fangyuke",
+  "main": "index.js",
+  "compatibility_date": "2026-11-10",
+  "preview_urls": false
+}

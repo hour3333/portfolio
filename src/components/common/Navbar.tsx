@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
    active on that page and anything under it.
    ======================================================================== */
 
-// Site name from the address: "fangyuke.my-portlio.workers.dev" → "fangyuke"
+// Site name from the address: "fangyuke.pages.dev" → "fangyuke"
 // (a custom domain like "fangyuke.dev" is shown in full)
 const logoText = new URL(siteConfig.url).host.replace(/(\.[a-z0-9-]+)?\.(workers|pages)\.dev$|\.vercel\.app$/, "");
 

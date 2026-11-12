@@ -19,8 +19,8 @@ export const siteConfig: PortfolioData = {
     "Problem Solver",
     "Student",
   ],
-  // Free Cloudflare Workers address. Switch to "https://fangyuke.dev" once that domain is registered.
-  url: "https://fangyuke.my-portlio.workers.dev",
+  // Free Cloudflare Pages address. Switch to "https://fangyuke.dev" once that domain is registered.
+  url: "https://fangyuke.pages.dev",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
   photo: {
     // Either a file in public/images ("/images/profile.jpg") or a direct
