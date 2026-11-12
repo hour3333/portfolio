@@ -28,12 +28,13 @@ export const projectsData: ProjectItem[] = [
     title: "Personal Portfolio",
     year: "2026",
     description:
-      "This website. Built with Next.js, React and TypeScript: light and dark theme with a circle transition, a flippable ID card with a real QR code, live GitHub stats, a spinning tech orbit and smooth page transitions.",
+      "This website. Built with Next.js, React and TypeScript: light and dark theme with a circle transition, a flippable ID card with a real QR code, live GitHub stats, a tech orbit that turns as you scroll and smooth page transitions.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     link: "https://fangyuke.vercel.app",
     github: "https://github.com/hour3333/portfolio",
     status: "LIVE",
     image: "/images/projects/portfolio.jpg",
+    details: true,
   },
   {
     id: "cambodia-trip-planner",
@@ -46,6 +47,7 @@ export const projectsData: ProjectItem[] = [
     github: "https://github.com/hour3333/cambodia-trip-planner",
     status: "LIVE",
     image: "/images/projects/cambodia-trip-planner.jpg",
+    details: true,
   },
 ];
 

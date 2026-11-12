@@ -1,0 +1,53 @@
+import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+import { StatGrid } from "@/components/projects/StatGrid";
+
+## What it does
+
+**Chhnorng** (ឆ្នង) is a trip planner for people visiting **Cambodia**. You answer four quick questions, and it builds a day-by-day plan: what to see in the morning, afternoon and evening, a local dish to try, how to get there, and roughly what each day costs. Everything can be read in **English** or **Khmer** with one tap.
+
+You can try it here: [hour3333.github.io/cambodia-trip-planner](https://hour3333.github.io/cambodia-trip-planner/)
+
+{/* Counted from the GitHub repo (main branch, November 2026). Update when the code grows. */}
+<StatGrid
+  items={[
+    { value: "8", label: "Destinations" },
+    { value: "5", label: "Ways to travel" },
+    { value: "2", label: "Languages" },
+    { value: "3.4k", label: "Lines of code" },
+  ]}
+/>
+
+## Key features
+
+- **4-step trip wizard**: trip length (a weekend, a week, a full explore, or any number of days), who's going and the budget, what you like (temples, islands, nature, food, adventure, culture), and how you like to travel.
+- **Day-by-day plan**: each day has a morning, afternoon and evening plan, a dish to try, transport and a cost. You can print it or save it as a PDF.
+- **Transport guide**: the real ways to get around Cambodia, from the Royal Railway train and domestic flights to VIP vans, island speedboats and PassApp / Grab tuk-tuks, with prices and tips.
+- **Budget calculator**: sliders for days, people, hotel, food, transport and activities. It shows the total in **US dollars** and **Khmer Riel** ($1 ≈ 4,100 ៛).
+- **Province map**: a drawn map of Cambodia that highlights places like Siem Reap, Phnom Penh, Kampot, Kep, Koh Rong and Mondulkiri.
+- **Culture tips and packing list**: temple dress code, paying with Bakong / KHQR, SIM cards, and a checklist you can tick off.
+
+## How a plan is made
+
+1. You pick the length of the trip. If it matches a ready-made plan (a weekend, a week or a long trip), you get that plan.
+2. For any other length, the planner picks places that fit your interests: temples lead to Siem Reap, beaches to Koh Rong, nature to Mondulkiri, food and culture to Phnom Penh.
+3. It then fills the days from a bank of hand-written day plans, so every day is something a real traveller could do.
+4. The summary at the top says how many provinces the trip covers and that it fits your group, budget and travel style.
+
+## How it's built
+
+<ArchitectureDiagram
+  parts={[
+    { title: "Trip data", subtitle: "Plain JavaScript files", items: ["Places & day plans", "Transport & prices", "English & Khmer text"] },
+    { title: "React app", subtitle: "Runs in the browser", items: ["Trip wizard", "Plan builder", "Budget calculator & map"] },
+    { title: "GitHub Pages", subtitle: "Free hosting", items: ["Built by GitHub Actions", "New version on every push"] },
+  ]}
+  caption="How it fits together: the data and the app are built with Vite, and GitHub publishes the result."
+/>
+
+It's a **React 19** app built with **Vite** and styled with **Tailwind CSS**. There is no server and no database: all the places, prices and translations live in data files, so the whole site loads once and then works instantly.
+
+Every time I push to GitHub, a **GitHub Actions** workflow builds the app and publishes it to **GitHub Pages** automatically.
+
+## Two languages
+
+All text on the site, from buttons to day plans, is stored in English and Khmer side by side. Switching language changes the whole page at once, without reloading.

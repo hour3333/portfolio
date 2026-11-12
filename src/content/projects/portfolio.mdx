@@ -1,0 +1,54 @@
+import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+import { StatGrid } from "@/components/projects/StatGrid";
+
+## What it does
+
+This is the website you're on right now: my personal portfolio. It shows who I am, what I work with, my experience and the things I've built, and it gives people an easy way to contact me. I designed and built it myself, and I keep adding to it.
+
+{/* Counted from this repo (main branch, November 2026). Update when the code grows. */}
+<StatGrid
+  items={[
+    { value: "4.6k", label: "Lines of code" },
+    { value: "31", label: "React components" },
+    { value: "9", label: "Roles in the typing line" },
+    { value: "2", label: "Themes: light & dark" },
+  ]}
+/>
+
+## Key features
+
+- **Typing roles**: under my name, my roles type themselves out one by one (IT Support, Software Developer, Network & CCTV and more).
+- **ID card**: click my photo and it flips over in 3D to show an ID card, with a real QR code that opens this site.
+- **Live GitHub stats**: the number of public repos and the languages I use come straight from GitHub, refreshed about once a day.
+- **Tech orbit**: my tools sit on a circle that turns as you scroll down the page, and turns back when you scroll up.
+- **Theme switch**: light and dark mode. The new theme grows out of the button as a circle.
+- **Small touches**: a soft glow follows the mouse over cards, a reading progress bar sits at the top, there's a back-to-top button, and pages slide in when you move between them.
+- **Project pages**: each project, like this one, has its own page with the full story.
+
+## How it's built
+
+<ArchitectureDiagram
+  parts={[
+    { title: "My data", subtitle: "Simple TypeScript files", items: ["About me & roles", "Experience & skills", "Projects (+ MDX pages)"] },
+    { title: "Next.js 16", subtitle: "React 19 + Tailwind CSS", items: ["Pages made on the server", "GitHub stats, cached daily", "QR code made on the server"] },
+    { title: "Vercel", subtitle: "Hosting", items: ["New version on every push", "Fast pages worldwide", "Visitor analytics"] },
+  ]}
+  caption="How it fits together: I edit the data, Next.js turns it into pages, and Vercel puts them online."
+/>
+
+The site is built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS**. All my information (roles, experience, skills, projects) lives in a few data files, so updating the site usually means changing one line, not a whole page. Project pages like this one are written in **MDX**, which is Markdown that can include React components such as the boxes above.
+
+Most of the page is made on the server, so it arrives ready to read and needs very little JavaScript. The GitHub stats are fetched on the server and cached for a day, so the site stays fast and never hits GitHub's limits. Every time I push to GitHub, **Vercel** builds and publishes the new version in under a minute.
+
+## Made for everyone
+
+- **Works on any screen**: every section is checked on small phones (360px wide) and on desktop.
+- **Respects motion settings**: if your device asks for less motion, the typing, turning and sliding all stop.
+- **Keyboard and screen readers**: everything can be reached with the keyboard, and decorative parts are hidden from screen readers.
+- **No flash of the wrong theme**: the theme is chosen before the page is drawn, so dark mode never flashes white.
+- **Readable colours**: text keeps strong contrast in both light and dark mode.
+
+## What's next
+
+- Move to my own domain, **fangyuke.dev**.
+- Add more projects as I build them.
