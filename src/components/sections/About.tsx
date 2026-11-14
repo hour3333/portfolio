@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
-import { siteConfig, sampleSkills, sampleExperiences } from "@/data/portfolio";
+import { siteConfig, sampleSkills, sampleExperiences, currentlyLearning } from "@/data/portfolio";
 import { SkillGroup } from "@/types";
 import { cn, staggerStyle } from "@/lib/utils";
 
@@ -89,7 +89,7 @@ export const About: React.FC<AboutProps> = ({
       : []),
     { label: "Focus", value: "Web development" },
   ],
-  learning = ["Full-stack architecture", "Systems programming", "TypeScript"],
+  learning = currentlyLearning,
   skillGroups = sampleSkills,
   interests = DEFAULT_INTERESTS,
   quote = {

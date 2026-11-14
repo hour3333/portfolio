@@ -342,3 +342,24 @@
     transform: none !important;
   }
 }
+
+/* ========================================================================
+   STUDY JOURNEY — the timeline line fills as you scroll
+   ========================================================================
+   The fill reaches a point on the line when that point is ~60% down the
+   screen. Browsers without scroll timelines (and reduced motion) just
+   show the full line. */
+@keyframes journey-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-fill {
+      transform-origin: top;
+      animation: journey-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+  }
+}

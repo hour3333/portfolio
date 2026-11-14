@@ -4,6 +4,7 @@ import { Highlights } from "@/components/sections/Highlights";
 import { TechOrbit } from "@/components/sections/TechOrbit";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
+import { StudyJourney } from "@/components/sections/StudyJourney";
 import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
 
@@ -25,10 +26,13 @@ export default function HomePage() {
       {/* ── 3. Experience (jobs timeline) ── */}
       <Experience />
 
-      {/* ── 4. Projects (also on their own page, /projects) ── */}
-      <Projects index="03" />
+      {/* ── 4. Study Journey (learning timeline) ── */}
+      <StudyJourney />
 
-      {/* ── 5. Contact Section ── */}
+      {/* ── 5. Projects (also on their own page, /projects) ── */}
+      <Projects index="04" />
+
+      {/* ── 6. Contact Section ── */}
       <Contact />
     </div>
   );
