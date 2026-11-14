@@ -49,7 +49,6 @@ export const siteConfig: PortfolioData = {
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
-    { label: "Journey", href: "/journey" },
     // A separate page (not a homepage section)
     { label: "Projects", href: "/projects" },
     { label: "Contact", href: "#contact" },
@@ -77,7 +76,7 @@ export const sampleExperiences: ExperienceItem[] = [
   },
 ];
 
-// What you're learning right now. Shown in About (and in your private Study Journey).
+// What you're learning right now. Shown in About.
 export const currentlyLearning = ["Full-stack architecture", "Systems programming", "TypeScript"];
 
 export const sampleSkills: SkillGroup[] = [

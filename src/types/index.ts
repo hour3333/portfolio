@@ -36,21 +36,6 @@ export interface ExperienceItem {
   technologies?: string[];
 }
 
-/** One stop on the Study Journey timeline (oldest first) */
-export interface JourneyItem {
-  id: string;
-  /** Shown as written, e.g. "Grade 7 – 9", "Aug 2026" or "Now" */
-  date: string;
-  /** Picks the icon: school = cap, idea = light bulb, start = rocket, build = code, now = sparkles */
-  kind: "school" | "idea" | "start" | "build" | "now";
-  title: string;
-  description: string;
-  /** Small chips under the text (tech icons are added automatically) */
-  tags?: string[];
-  /** Optional link, e.g. "/projects/portfolio" */
-  href?: string;
-}
-
 export interface TechnologyItem {
   name: string;
   description?: string;

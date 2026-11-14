@@ -14,7 +14,6 @@ import {
   House,
   Mail,
   Moon,
-  Route,
   Search,
   Send,
   Sun,
@@ -76,7 +75,6 @@ const NAV_ICONS: Record<string, Icon> = {
   "#home": House,
   "#about": User,
   "#experience": Briefcase,
-  "/journey": Route,
   "/projects": FolderOpen,
   "#contact": Mail,
 };
