@@ -1,19 +1,16 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Code2, GraduationCap, Lightbulb, Rocket, Sparkles, type LucideIcon } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
-import { studyJourney } from "@/data/portfolio";
 import { JourneyItem } from "@/types";
 import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
-   Study Journey — how I learned, as a path of stops (oldest first)
+   JourneyTimeline — the Study Journey as a path of stops (oldest first)
    ========================================================================
-   - Data: studyJourney in src/data/portfolio.ts (schools as told by the
-     owner; later dates from GitHub repos and projects)
+   - Only shown on /journey after the password unlocks it (JourneyLock);
+     the items come from the decrypted data, never from plain source code
    - Phones: line on the left, date inside each card. Desktop: three
      columns (date | line | card), so there are no empty gaps.
    - The line fills with the accent gradient as you scroll (CSS scroll
@@ -30,47 +27,25 @@ const KIND_ICON: Record<JourneyItem["kind"], LucideIcon> = {
   now: Sparkles,
 };
 
-export interface StudyJourneyProps {
-  heading?: string;
-  subtitle?: string;
-  items?: JourneyItem[];
-  className?: string;
-}
-
-export const StudyJourney: React.FC<StudyJourneyProps> = ({
-  heading = "My Study Journey",
-  subtitle = "From my first day at school to the code I write today, one step at a time.",
-  items = studyJourney,
-  className,
-}) => {
-  if (items.length === 0) return null;
-
+export function JourneyTimeline({ items }: { items: JourneyItem[] }) {
   return (
-    <section id="journey" aria-label="Study journey" className={cn("relative py-12 sm:py-24", className)}>
-      <Container>
-        <Reveal group>
-          <SectionHeader index="03" label="Study Journey" title={heading} subtitle={subtitle} />
-        </Reveal>
+    <div className="relative">
+      {/* Track: grey line, with the gradient fill growing over it */}
+      <div
+        aria-hidden="true"
+        className="absolute top-5 bottom-5 left-5 w-0.5 -translate-x-1/2 rounded-full bg-border lg:left-[16.5rem]"
+      >
+        <div className="journey-fill absolute inset-0 rounded-full bg-linear-to-b from-accent to-indigo-500" />
+      </div>
 
-        <div className="relative">
-          {/* Track: grey line, with the gradient fill growing over it */}
-          <div
-            aria-hidden="true"
-            className="absolute top-5 bottom-5 left-5 w-0.5 -translate-x-1/2 rounded-full bg-border lg:left-[16.5rem]"
-          >
-            <div className="journey-fill absolute inset-0 rounded-full bg-linear-to-b from-accent to-indigo-500" />
-          </div>
-
-          <ol className="relative space-y-6">
-            {items.map((item, i) => (
-              <Stop key={item.id} item={item} index={i} total={items.length} />
-            ))}
-          </ol>
-        </div>
-      </Container>
-    </section>
+      <ol className="relative space-y-6">
+        {items.map((item, i) => (
+          <Stop key={item.id} item={item} index={i} total={items.length} />
+        ))}
+      </ol>
+    </div>
   );
-};
+}
 
 function Stop({ item, index, total }: { item: JourneyItem; index: number; total: number }) {
   const Icon = KIND_ICON[item.kind];

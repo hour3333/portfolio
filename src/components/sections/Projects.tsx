@@ -17,7 +17,7 @@ import { cn, staggerStyle } from "@/lib/utils";
    - Data-driven from src/data/projects.ts
    - Filter pills (All / Live / WIP)
    - Cards reveal with a slight stagger as they scroll in
-   - Used on the homepage (index="04") and as the /projects page (titleAs="h1")
+   - Used on the homepage (index="03") and as the /projects page (titleAs="h1")
    ======================================================================== */
 
 type Filter = "ALL" | "LIVE" | "WIP";

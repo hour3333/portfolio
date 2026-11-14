@@ -76,7 +76,7 @@ const NAV_ICONS: Record<string, Icon> = {
   "#home": House,
   "#about": User,
   "#experience": Briefcase,
-  "#journey": Route,
+  "/journey": Route,
   "/projects": FolderOpen,
   "#contact": Mail,
 };

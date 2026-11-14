@@ -43,3 +43,6 @@ next-env.d.ts
 # local agent workspaces
 /.claude/worktrees/
 /.superpowers/
+
+# Study Journey: plain text + password stay on this computer only
+/private/
