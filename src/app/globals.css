@@ -235,12 +235,81 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
-/* Tech orbit (sections/TechOrbit.tsx): the ring and its logos follow
-   --orbit-angle (set while scrolling); the short transition smooths out
-   scroll steps so the turn glides instead of jumping. */
-.orbit-turn {
-  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+/* Circuit board (ui/CircuitBoard.tsx). The board gets data-on when it
+   scrolls into view: the chip pops in, each trace draws itself (it has
+   pathLength=1, so a dash of 1 = the whole trace), then its tool pops in.
+   Signals (pathLength=100, a short dash) then run from the chip to the
+   tools, one after another. Only hidden while JS runs (`.js`). */
+.circuit-trace {
+  stroke-opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-opacity 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
+}
+
+.circuit[data-active] .circuit-trace:not(.is-active) {
+  opacity: 0.3;
+}
+
+.circuit-trace.is-active {
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+.js .circuit:not([data-on]) .circuit-trace {
+  stroke-dashoffset: 1;
+}
+
+.js .circuit[data-on] .circuit-trace {
+  animation: trace-draw 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 250ms);
+}
+
+@keyframes trace-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.js .circuit:not([data-on]) .circuit-chip,
+.js .circuit:not([data-on]) .circuit-tool {
+  opacity: 0;
+}
+
+.js .circuit[data-on] .circuit-chip {
+  animation: chip-in 600ms var(--ease-spring) both;
+}
+
+/* Only scale: the centring uses Tailwind's separate `translate` property */
+@keyframes chip-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+.js .circuit[data-on] .circuit-tool {
+  animation: pop-in 650ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 800ms);
+}
+
+.circuit-signal {
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.circuit[data-on] .circuit-signal {
+  animation: signal-run 3.2s linear infinite;
+  animation-delay: calc(var(--i, 0) * 320ms + 1800ms);
+}
+
+.circuit[data-paused] .circuit-signal {
+  animation-play-state: paused;
+}
+
+/* The dash travels from the chip (offset 100) to the tool (offset 0) */
+@keyframes signal-run {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  46%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 /* Page transitions (layout.tsx <ViewTransition update="page">): the old
@@ -524,8 +593,17 @@ html:has(.lightbox[open]) {
   }
 
   .animate-status-breathe,
-  .hero-light {
+  .hero-light,
+  .circuit-signal {
     display: none;
+  }
+
+  .js .circuit .circuit-trace,
+  .js .circuit .circuit-chip,
+  .js .circuit .circuit-tool {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .animate-hero-glow {

@@ -1,7 +1,7 @@
 import React from "react";
 import { Hero } from "@/components/sections/Hero";
 import { Highlights } from "@/components/sections/Highlights";
-import { TechOrbit } from "@/components/sections/TechOrbit";
+import { TechStack } from "@/components/sections/TechStack";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
@@ -16,8 +16,8 @@ export default function HomePage() {
       {/* ── 1b. Highlights (GitHub stats, tech count, latest build) ── */}
       <Highlights />
 
-      {/* ── 1c. Tech logos orbiting a circle ── */}
-      <TechOrbit />
+      {/* ── 1c. Tech stack drawn as a circuit board ── */}
+      <TechStack />
 
       {/* ── 2. About (bento: bio, facts, learning, tech stack, interests) ── */}
       <About />
