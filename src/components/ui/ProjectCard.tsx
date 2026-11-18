@@ -12,8 +12,8 @@ import { cn, staggerStyle } from "@/lib/utils";
    ProjectCard
    ========================================================================
    - Preview image with gentle zoom on hover, graceful fallback
-   - Optional LIVE / WIP status chip with a moving dot (LIVE breathes,
-     WIP pulses; still under reduced motion)
+   - Optional LIVE / WIP / OFFLINE status chip with a dot (LIVE breathes,
+     WIP pulses, OFFLINE is a still grey dot; all still under reduced motion)
    - Year, title, tech tags
    - Project with a detail page: the whole card links there and the long
      description is left out (it lives on the detail page instead)
@@ -34,6 +34,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
   const isLive = project.status === "LIVE";
+  const isOffline = project.status === "OFFLINE";
   const detailHref = project.details ? `/projects/${project.id}` : undefined;
 
   return (
@@ -66,14 +67,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <span
             className={cn(
               "absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-surface px-2.5 py-1 font-mono text-xs font-medium",
-              isLive ? "border-success/30 text-success" : "border-warning/30 text-warning"
+              isLive ? "border-success/30 text-success" : isOffline ? "border-border text-secondary" : "border-warning/30 text-warning"
             )}
           >
-            {/* LIVE: a ring breathes out of the dot; WIP: the dot fades in and out */}
+            {/* LIVE: a ring breathes out of the dot; WIP: the dot fades in and out; OFFLINE: still */}
             <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
               {isLive && <span className="animate-status-breathe absolute inset-0 rounded-full bg-success" />}
               <span
-                className={cn("relative h-1.5 w-1.5 rounded-full", isLive ? "bg-success" : "animate-pulse bg-warning")}
+                className={cn(
+                  "relative h-1.5 w-1.5 rounded-full",
+                  isLive ? "bg-success" : isOffline ? "bg-secondary" : "animate-pulse bg-warning"
+                )}
               />
             </span>
             {project.status}

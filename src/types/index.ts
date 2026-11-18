@@ -8,7 +8,8 @@ export interface SocialLink {
   url: string;
 }
 
-export type ProjectStatus = "LIVE" | "WIP";
+/** LIVE: you can use it now · WIP: still being built · OFFLINE: was live, not online right now */
+export type ProjectStatus = "LIVE" | "WIP" | "OFFLINE";
 
 export interface ProjectItem {
   id: string;

@@ -15,7 +15,7 @@ import { cn, staggerStyle } from "@/lib/utils";
    Projects Section
    ========================================================================
    - Data-driven from src/data/projects.ts
-   - Filter pills (All / Live / WIP)
+   - Filter pills (All / Live / WIP); OFFLINE projects show under All only
    - Cards reveal with a slight stagger as they scroll in
    - Used on the homepage (index="03") and as the /projects page (titleAs="h1")
    ======================================================================== */

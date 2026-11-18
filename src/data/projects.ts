@@ -5,7 +5,7 @@ import { ProjectItem } from "@/types";
    ========================================================================
    Centralized data file for all portfolio projects.
    - Easy to maintain: Add, remove, or reorder projects here.
-   - Status supports "LIVE" or "WIP".
+   - Status supports "LIVE", "WIP" or "OFFLINE".
    ======================================================================== */
 
 export const projectsData: ProjectItem[] = [
@@ -55,9 +55,10 @@ export const projectsData: ProjectItem[] = [
     description:
       "A trip planner for Siem Reap, Phnom Penh and Preah Sihanouk. Pick your days, pace, budget and interests, and it builds a day-by-day plan with transport, places to stay and a cost estimate in US dollars or Riel. Also has a guide for each province, a transport guide and travel tips.",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "GitHub Pages"],
-    link: "https://hour3333.github.io/cambodia-trip-planner/",
+    // Was live at https://hour3333.github.io/cambodia-trip-planner/ (GitHub Pages);
+    // offline since the repo went private (Nov 2026). Add `link` back when it's online again.
     github: "https://github.com/hour3333/cambodia-trip-planner",
-    status: "LIVE",
+    status: "OFFLINE",
     image: "/images/projects/cambodia-odyssey.jpg",
     details: true,
   },
