@@ -14,7 +14,7 @@ export const projectsData: ProjectItem[] = [
     title: "NextStep Cambodia – University Guide",
     year: "2026",
     description:
-      "A Khmer and English website that helps Grade 12 students and Bac II graduates choose a university. Search 60 Cambodian universities, compare tuition, explore majors, see schools on a map, find scholarships and ask an AI assistant that only answers from the site's own sourced data.",
+      "A Khmer and English guide that helps Cambodian students choose a university: fees, majors, a school map and an AI assistant that only uses sourced data.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Claude API", "Cloudflare"],
     link: "https://nextstep-kh.pages.dev",
     status: "LIVE",

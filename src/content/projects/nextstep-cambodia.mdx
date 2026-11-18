@@ -7,7 +7,12 @@ import { StatGrid } from "@/components/projects/StatGrid";
 
 You can try it here: [nextstep-kh.pages.dev](https://nextstep-kh.pages.dev)
 
-{/* Counted from the GitHub repo (main branch, 16 November 2026). Update when the data grows. */}
+{/* Counted from hour3333/nextstep-cambodia (private), commit aced5dd, 16 November 2026:
+    Universities = entries in src/lib/data/seed/universities.ts
+    Tuition fees = fee rows in src/lib/data/seed/tuition.ts (from 22 schools)
+    Fields of study = entries in src/lib/data/seed/majors.ts
+    Lines of TypeScript = every .ts and .tsx file under src, not counting .d.ts files
+    These numbers live only here (the card text and bullets don't repeat them). Update when the data grows. */}
 <StatGrid
   items={[
     { value: "60", label: "Universities" },
@@ -19,7 +24,7 @@ You can try it here: [nextstep-kh.pages.dev](https://nextstep-kh.pages.dev)
 
 ## The main pages
 
-- **Universities**: search all 60 schools by name, province, major, public or private, and budget. Each school has its own page with programs, tuition, how to apply, scholarships, rankings and a campus map.
+- **Universities**: search every school by name, province, major, public or private, and budget. Each school has its own page with programs, tuition, how to apply, scholarships, rankings and a campus map.
 - **Find my school**: five quick questions (major, province, budget, public or private, scholarships). It shows how many schools match before you even open the results.
 - **Explore majors**: 12 fields of study, what you learn and which jobs they lead to, plus a short quiz that suggests majors for you.
 - **School map**: every campus with a known location on a map of Cambodia.
@@ -32,7 +37,7 @@ You can try it here: [nextstep-kh.pages.dev](https://nextstep-kh.pages.dev)
 
 The hardest part of this project was the data, not the code. I researched every university from its **official website** where possible, and every record keeps a link to its source.
 
-- **Tuition**: only the 22 schools that publish their fees are included (77 fee rows), copied exactly as printed with the academic year. The others show **"Not available"** instead of a guess.
+- **Tuition**: only the 22 schools that publish their fees are included, copied exactly as printed with the academic year. The others show **"Not available"** instead of a guess.
 - **Rankings**: two published rankings are shown separately with the publisher's name. They are never mixed into one made-up score.
 - **Map**: campus locations come from places like OpenStreetMap and are marked as approximate. A campus with no reliable location is listed but not put on the map.
 - Anything that is sample content is clearly marked **Demo**.
@@ -49,12 +54,12 @@ There is a limit on how many questions one person can ask per minute, and if the
   parts={[
     { title: "Website", subtitle: "Next.js + TypeScript", items: ["Khmer / English pages", "Search, filters & map", "Student dashboard"] },
     { title: "Data", subtitle: "Supabase (PostgreSQL)", items: ["Universities & majors", "Fees, rankings, scholarships", "Accounts & saved items"] },
-    { title: "Cloudflare", subtitle: "Workers + Pages", items: ["Runs the site worldwide", "AI assistant with rate limits"] },
+    { title: "Cloudflare", subtitle: "Workers + Pages", items: ["A Worker runs the site worldwide", "The pages.dev address forwards to it", "AI assistant with rate limits"] },
   ]}
   caption="How it fits together: the website reads the university data, and Cloudflare runs it close to the user."
 />
 
-It's built with **Next.js 16** and **TypeScript**, styled with **Tailwind CSS 4**, and runs on **Cloudflare Workers** using vinext (the Next.js API on top of Vite).
+It's built with **Next.js 16** and **TypeScript**, styled with **Tailwind CSS 4**, and runs on **Cloudflare Workers** using vinext (the Next.js API on top of Vite). The nextstep-kh.pages.dev address is a tiny **Cloudflare Pages** project that passes every visit straight to that Worker.
 
 - **Supabase** stores the data, user accounts and saved schools. Database rules (row-level security) make sure students can only see and change their own things. Without Supabase, the site still works using the built-in data and saves items in the browser.
 - **Leaflet** and **OpenStreetMap** draw the school map, and **Recharts** draws the charts.
