@@ -4,7 +4,7 @@ import { Highlights } from "@/components/sections/Highlights";
 import { TechStack } from "@/components/sections/TechStack";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
+import { LiveProjects } from "@/components/sections/LiveProjects";
 import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
@@ -25,8 +25,8 @@ export default function HomePage() {
       {/* ── 3. Experience (jobs timeline) ── */}
       <Experience />
 
-      {/* ── 4. Projects (also on their own page, /projects) ── */}
-      <Projects index="03" />
+      {/* ── 4. Projects (also on their own page, /projects); dead links left out ── */}
+      <LiveProjects index="03" />
 
       {/* ── 5. Contact Section ── */}
       <Contact />

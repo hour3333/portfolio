@@ -10,6 +10,7 @@ import { ZoomableImage } from "@/components/projects/ZoomableImage";
 import { detailProjects, getProject } from "@/data/projects";
 import { siteConfig } from "@/data/portfolio";
 import { getProjectContentInfo, type TocHeading } from "@/lib/projectContent";
+import { withWorkingLinks } from "@/lib/projectLinks";
 import { cn } from "@/lib/utils";
 
 /* ========================================================================
@@ -24,6 +25,7 @@ import { cn } from "@/lib/utils";
      of contents on the right that follows your scroll
    - Phones/tablets: a collapsible "On this page" list above the article
    - Previous / next project cards at the bottom
+   - Source / live demo buttons only when the link works (lib/projectLinks.ts)
    - The project picture opens full size when clicked (ZoomableImage)
    ======================================================================== */
 
@@ -67,9 +69,11 @@ export async function generateMetadata({ params }: PageProps<"/projects/[id]">):
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[id]">) {
   const { id } = await params;
-  const project = getProject(id);
+  const found = getProject(id);
   // Guard before the import so an unknown id never reaches import()
-  if (!project?.details) notFound();
+  if (!found?.details) notFound();
+  // Leave out "Source" / "Live demo" buttons that lead to a 404 (checked at build time)
+  const project = await withWorkingLinks(found);
 
   const { default: Body } = await import(`@/content/projects/${project.id}.mdx`);
   // Sync file read → baked into the static page (null if it can't be read)

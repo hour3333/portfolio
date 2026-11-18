@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { HeroBackground } from "@/components/ui/HeroBackground";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { TypingRoles } from "@/components/ui/TypingRoles";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
@@ -16,7 +17,8 @@ import { cn } from "@/lib/utils";
    - Dot-grid texture fading out from the top, with a light that wanders
      over it (follows the mouse on computers) + a slowly drifting glow
      (ui/HeroBackground.tsx)
-   - Left: big name, role, short intro, two CTAs, socials
+   - Left: big name, role, short intro, two CTAs (they lean toward the
+     mouse; the main one shines on hover), socials
    - Right: ProfilePortrait (tilted photo cards); click it to flip to the
      ID card from siteConfig.idCard (its QR is built here, on the server)
    The <h1> and portrait are not animated so they paint immediately (LCP).
@@ -85,20 +87,25 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* CTAs */}
             <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-9 sm:w-auto lg:justify-start animate-fade-in-up animation-delay-300">
-              <Link
-                href={primaryCta.href}
-                className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none bg-accent px-5 py-3 text-sm font-medium text-on-accent shadow-sm transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                {primaryCta.label}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-              <a
-                href="#contact"
-                className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none border border-border bg-surface px-5 py-3 text-sm font-medium text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                Contact Me
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
-              </a>
+              {/* Both lean toward the mouse on computers (ui/Magnetic.tsx); the main one has a shine on hover */}
+              <Magnetic className="flex-1 sm:flex-none">
+                <Link
+                  href={primaryCta.href}
+                  className="btn-shine group relative inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl sm:min-h-[44px] sm:flex-none bg-accent px-5 py-3 text-sm font-medium text-on-accent shadow-sm transition-all duration-200 hover:bg-accent-hover hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {primaryCta.label}
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </Magnetic>
+              <Magnetic className="flex-1 sm:flex-none">
+                <a
+                  href="#contact"
+                  className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl sm:min-h-[44px] sm:flex-none border border-border bg-surface px-5 py-3 text-sm font-medium text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Contact Me
+                  <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
+                </a>
+              </Magnetic>
             </div>
 
             {/* Socials (only links that are filled in) */}

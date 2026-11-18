@@ -235,6 +235,67 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
+/* Experience timeline (ui/TimelineProgress.tsx sets --progress and
+   data-lit). The blue line grows with scrolling; a dot is grey until its
+   job reaches it, then turns blue and sends out one ring. Without JS:
+   full line, blue dots. */
+.timeline-fill {
+  transform: scaleY(var(--progress, 1));
+  transition: transform 120ms linear;
+}
+
+.timeline-dot {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-accent) 18%, transparent);
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+
+.js .timeline-dot:not([data-lit]) {
+  background: var(--c-surface);
+  box-shadow: 0 0 0 2px var(--c-border);
+}
+
+.timeline-dot[data-lit]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c-accent);
+  animation: dot-ping 1.2s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@keyframes dot-ping {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Magnetic buttons (ui/Magnetic.tsx): glide toward the mouse, spring back */
+.magnetic {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic[data-pulled] {
+  transition-duration: 120ms;
+}
+
+/* A light sweep across a button on hover (the button needs relative +
+   overflow-hidden). A highlight, so plain white in both themes. */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.btn-shine:hover::after {
+  animation: btn-shine 800ms var(--ease-out-expo);
+}
+
+@keyframes btn-shine {
+  to { transform: translateX(120%); }
+}
+
 /* Circuit board (ui/CircuitBoard.tsx). The board gets data-on when it
    scrolls into view: the chip pops in, each trace draws itself (it has
    pathLength=1, so a dash of 1 = the whole trace), then its tool pops in.

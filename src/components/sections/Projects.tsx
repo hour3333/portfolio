@@ -32,7 +32,8 @@ export interface ProjectsProps {
   title?: string;
   subtitle?: string;
   projects?: ProjectItem[];
-  allProjectsUrl?: string;
+  /** "See all projects on GitHub" link; null hides it (left out = your GitHub profile) */
+  allProjectsUrl?: string | null;
   /** Section number shown above the title, e.g. "03" (none on its own page) */
   index?: string;
   titleAs?: "h1" | "h2";
