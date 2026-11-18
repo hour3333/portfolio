@@ -36,7 +36,8 @@ async function fetchGitHubStats(username: string): Promise<GitHubStats> {
     fetch(`https://api.github.com/users/${username}/repos?per_page=100&type=owner`, { headers }),
   ]);
   if (!userRes.ok || !reposRes.ok) {
-    throw new Error(`GitHub API responded ${userRes.status}/${reposRes.status}`);
+    const limit = userRes.headers.get("x-ratelimit-remaining");
+    throw new Error(`GitHub API responded ${userRes.status}/${reposRes.status}${limit !== null ? ` (rate limit left: ${limit})` : ""}`);
   }
 
   const user = (await userRes.json()) as GitHubUser;
@@ -56,7 +57,9 @@ async function fetchGitHubStats(username: string): Promise<GitHubStats> {
 export async function getGitHubStats(username: string): Promise<GitHubStats | null> {
   try {
     return await fetchGitHubStats(username);
-  } catch {
+  } catch (error) {
+    // Shows in the build log, so a missing stats tile can be explained
+    console.warn(`GitHub stats unavailable: ${error instanceof Error ? error.message : String(error)}`);
     return null;
   }
 }
