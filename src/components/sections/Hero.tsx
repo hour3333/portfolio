@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { HeroBackground } from "@/components/ui/HeroBackground";
 import { ProfilePortrait } from "@/components/ui/ProfilePortrait";
 import { TypingRoles } from "@/components/ui/TypingRoles";
 import { getSocialIcon } from "@/components/icons/BrandIcons";
@@ -12,7 +13,9 @@ import { cn } from "@/lib/utils";
 /* ========================================================================
    Hero Section
    ========================================================================
-   - Dot-grid texture fading out from the top + soft accent glow
+   - Dot-grid texture fading out from the top, with a light that wanders
+     over it (follows the mouse on computers) + a slowly drifting glow
+     (ui/HeroBackground.tsx)
    - Left: big name, role, short intro, two CTAs, socials
    - Right: ProfilePortrait (tilted photo cards); click it to flip to the
      ID card from siteConfig.idCard (its QR is built here, on the server)
@@ -52,11 +55,8 @@ export const Hero: React.FC<HeroProps> = ({
       aria-label="Introduction"
       className={cn("relative isolate overflow-hidden pt-8 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20", className)}
     >
-      {/* ── Background texture ── */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,#000_30%,transparent_100%)]" />
-        <div className="absolute left-1/2 top-0 h-[560px] w-[min(1100px,150vw)] -translate-x-1/2 -translate-y-1/3 bg-glow opacity-60 dark:opacity-80" />
-      </div>
+      {/* ── Background: dot grid with a moving light + drifting glow ── */}
+      <HeroBackground />
 
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-12">

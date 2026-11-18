@@ -367,6 +367,139 @@ html:has(.lightbox[open]) {
   overflow: hidden;
 }
 
+/* Hero background (ui/HeroBackground.tsx)
+   .hero-bg is a size container, so the light's path is written in cqw/cqh
+   (percent of the hero) and works at any screen size.
+   .hero-light is a small square of blue dots with a soft round mask; it
+   moves with transform and shifts its dots back by the same amount
+   (the first background-position), so they land exactly on the grey dots
+   below; the second layer (haze) stays put at 0 0. */
+.hero-bg {
+  container-type: size;
+}
+
+.hero-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* The light can reveal the grid a little lower than the grey dots go */
+.hero-fade-soft {
+  mask-image: radial-gradient(ellipse 100% 85% at 50% 0%, #000 45%, transparent 100%);
+}
+
+.hero-light {
+  --r: 140px; /* radius of the light */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  /* Layer 1: blue dots on the 22px grid (same as bg-dots). Layer 2: a faint
+     blue haze, so the light still reads on small screens */
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--c-accent) 90%, transparent) 1.4px, transparent 1.4px),
+    radial-gradient(closest-side, color-mix(in oklab, var(--c-accent) 14%, transparent), transparent);
+  background-size: 22px 22px, 100% 100%;
+  mask-image: radial-gradient(closest-side, #000 15%, transparent);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .hero-light {
+    --r: 220px;
+  }
+}
+
+/* Wandering light: a slow loop over the top of the hero (name + photo) */
+@keyframes hero-wander {
+  0%, 100% {
+    transform: translate(calc(14cqw - var(--r)), calc(16cqh - var(--r)));
+    background-position: calc(var(--r) - 14cqw) calc(var(--r) - 16cqh), 0 0;
+  }
+  25% {
+    transform: translate(calc(58cqw - var(--r)), calc(8cqh - var(--r)));
+    background-position: calc(var(--r) - 58cqw) calc(var(--r) - 8cqh), 0 0;
+  }
+  50% {
+    transform: translate(calc(86cqw - var(--r)), calc(36cqh - var(--r)));
+    background-position: calc(var(--r) - 86cqw) calc(var(--r) - 36cqh), 0 0;
+  }
+  75% {
+    transform: translate(calc(38cqw - var(--r)), calc(44cqh - var(--r)));
+    background-position: calc(var(--r) - 38cqw) calc(var(--r) - 44cqh), 0 0;
+  }
+}
+
+/* Phones: the photo card covers the top middle, so the light goes around
+   it: along the top, down the right side, through the gap above the name,
+   up the left side */
+@keyframes hero-wander-phone {
+  0%, 100% {
+    transform: translate(calc(12cqw - var(--r)), calc(5cqh - var(--r)));
+    background-position: calc(var(--r) - 12cqw) calc(var(--r) - 5cqh), 0 0;
+  }
+  25% {
+    transform: translate(calc(90cqw - var(--r)), calc(8cqh - var(--r)));
+    background-position: calc(var(--r) - 90cqw) calc(var(--r) - 8cqh), 0 0;
+  }
+  50% {
+    transform: translate(calc(88cqw - var(--r)), calc(40cqh - var(--r)));
+    background-position: calc(var(--r) - 88cqw) calc(var(--r) - 40cqh), 0 0;
+  }
+  65% {
+    transform: translate(calc(50cqw - var(--r)), calc(50cqh - var(--r)));
+    background-position: calc(var(--r) - 50cqw) calc(var(--r) - 50cqh), 0 0;
+  }
+  80% {
+    transform: translate(calc(8cqw - var(--r)), calc(34cqh - var(--r)));
+    background-position: calc(var(--r) - 8cqw) calc(var(--r) - 34cqh), 0 0;
+  }
+}
+
+.hero-light-wander {
+  animation: hero-wander-phone 30s ease-in-out infinite;
+  transition: opacity 600ms ease;
+}
+
+@media (min-width: 1024px) {
+  /* Name and photo side by side from lg up */
+  .hero-light-wander {
+    animation-name: hero-wander;
+    animation-duration: 36s;
+  }
+}
+
+/* Mouse light: placed by JavaScript, shown while the mouse is over the hero */
+.hero-light-mouse {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.hero-bg[data-pointer] .hero-light-mouse {
+  opacity: 1;
+}
+
+.hero-bg[data-pointer] .hero-light-wander {
+  opacity: 0;
+}
+
+/* The glow behind the name breathes and drifts a little
+   (uses transform; the centring uses Tailwind's separate `translate`) */
+@keyframes hero-glow-drift {
+  to {
+    transform: translate(5%, 6%) scale(1.12);
+  }
+}
+
+.animate-hero-glow {
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+
+.hero-bg[data-paused] .hero-light-wander,
+.hero-bg[data-paused] .animate-hero-glow {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -390,7 +523,12 @@ html:has(.lightbox[open]) {
     transform: none !important;
   }
 
-  .animate-status-breathe {
+  .animate-status-breathe,
+  .hero-light {
     display: none;
+  }
+
+  .animate-hero-glow {
+    animation: none !important;
   }
 }
