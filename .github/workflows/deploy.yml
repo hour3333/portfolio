@@ -37,6 +37,10 @@ jobs:
 
       - name: Build (static export to out/)
         run: npm run build
+        env:
+          # Lets the build read public GitHub stats without hitting the
+          # 60-an-hour limit for anonymous calls (src/lib/github.ts)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy
         run: npx wrangler pages deploy --branch main

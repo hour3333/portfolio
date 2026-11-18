@@ -1,9 +1,11 @@
 /* ========================================================================
    GitHub stats for the Highlights strip
    ========================================================================
-   Public data only (no token). Fetched once per build (the site is a static
-   export), so the numbers update whenever the site is rebuilt — a daily
-   scheduled rebuild keeps them fresh.
+   Public data only. Fetched once per build (the site is a static export),
+   so the numbers update whenever the site is rebuilt — a daily scheduled
+   rebuild keeps them fresh. If GITHUB_TOKEN is set (the deploy workflow
+   passes GitHub's built-in token), it's sent along: same public data, but
+   the build no longer hits the 60-an-hour limit for anonymous calls.
    ======================================================================== */
 
 export interface GitHubStats {
@@ -26,7 +28,9 @@ interface GitHubRepo {
 
 /** Throws if GitHub can't be reached. */
 async function fetchGitHubStats(username: string): Promise<GitHubStats> {
-  const headers = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-site" };
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-site" };
+  const token = process.env.GITHUB_TOKEN;
+  if (token) headers.Authorization = `Bearer ${token}`;
   const [userRes, reposRes] = await Promise.all([
     fetch(`https://api.github.com/users/${username}`, { headers }),
     fetch(`https://api.github.com/users/${username}/repos?per_page=100&type=owner`, { headers }),
