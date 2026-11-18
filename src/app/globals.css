@@ -318,6 +318,53 @@
     animation: pop-in 650ms var(--ease-spring) both;
     animation-delay: calc(var(--i, 0) * 55ms + 120ms);
   }
+
+  /* Section label line ("01 ── ABOUT", ui/SectionHeader.tsx): draws itself
+     from the number to the label once the heading pops in */
+  .js .reveal-root:not(.is-visible) .section-line {
+    transform: scaleX(0);
+  }
+
+  .js .reveal-root.is-visible .section-line {
+    animation: line-draw 900ms var(--ease-out-expo) 260ms both;
+  }
+}
+
+@keyframes line-draw {
+  from { transform: scaleX(0); }
+}
+
+/* Live status dot (ui/ProjectCard.tsx): a ring slowly grows out and fades,
+   like breathing. Under reduced motion the ring is simply not shown. */
+@keyframes status-breathe {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+.animate-status-breathe {
+  animation: status-breathe 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Picture viewer (projects/ZoomableImage.tsx): zooms in from slightly
+   smaller, backdrop fades in; the page behind can't scroll while it's open */
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.94); }
+}
+
+@keyframes lightbox-backdrop-in {
+  from { opacity: 0; }
+}
+
+.lightbox[open] .lightbox-image {
+  animation: lightbox-in 280ms var(--ease-out-expo) both;
+}
+
+.lightbox[open]::backdrop {
+  animation: lightbox-backdrop-in 200ms ease-out both;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -336,9 +383,14 @@
 
   .animate-fade-in-up,
   .js .reveal,
-  .js .reveal-root .reveal-item {
+  .js .reveal-root .reveal-item,
+  .js .reveal-root .section-line {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .animate-status-breathe {
+    display: none;
   }
 }

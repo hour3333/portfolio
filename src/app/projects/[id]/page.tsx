@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
@@ -7,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import { TableOfContents } from "@/components/projects/TableOfContents";
 import { ProjectPager } from "@/components/projects/ProjectPager";
+import { ZoomableImage } from "@/components/projects/ZoomableImage";
 import { detailProjects, getProject } from "@/data/projects";
 import { siteConfig } from "@/data/portfolio";
 import { getProjectContentInfo, type TocHeading } from "@/lib/projectContent";
@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
      of contents on the right that follows your scroll
    - Phones/tablets: a collapsible "On this page" list above the article
    - Previous / next project cards at the bottom
+   - The project picture opens full size when clicked (ZoomableImage)
    ======================================================================== */
 
 // Only these pages exist; any other /projects/<id> is a 404 (static export)
@@ -139,13 +140,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[id]"
 
           <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface-muted">
             {project.image ? (
-              <Image
+              // Click to see it full size (Esc / tap to close)
+              <ZoomableImage
                 src={project.image}
                 alt={`${project.title} preview`}
-                fill
                 priority
                 sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-dots">

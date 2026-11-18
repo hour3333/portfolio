@@ -12,7 +12,8 @@ import { cn, staggerStyle } from "@/lib/utils";
    ProjectCard
    ========================================================================
    - Preview image with gentle zoom on hover, graceful fallback
-   - Optional LIVE / WIP status chip
+   - Optional LIVE / WIP status chip with a moving dot (LIVE breathes,
+     WIP pulses; still under reduced motion)
    - Year, title, tech tags
    - Project with a detail page: the whole card links there and the long
      description is left out (it lives on the detail page instead)
@@ -68,10 +69,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               isLive ? "border-success/30 text-success" : "border-warning/30 text-warning"
             )}
           >
-            <span
-              aria-hidden="true"
-              className={cn("h-1.5 w-1.5 rounded-full", isLive ? "bg-success" : "bg-warning")}
-            />
+            {/* LIVE: a ring breathes out of the dot; WIP: the dot fades in and out */}
+            <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+              {isLive && <span className="animate-status-breathe absolute inset-0 rounded-full bg-success" />}
+              <span
+                className={cn("relative h-1.5 w-1.5 rounded-full", isLive ? "bg-success" : "animate-pulse bg-warning")}
+              />
+            </span>
             {project.status}
           </span>
         )}

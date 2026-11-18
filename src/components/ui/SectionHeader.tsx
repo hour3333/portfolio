@@ -40,7 +40,14 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           )}
         >
           {index && <span>{index}</span>}
-          <span aria-hidden="true" className="h-px w-8 bg-accent/50" />
+          {/* Draws itself when the heading scrolls in (.section-line in globals.css) */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "section-line h-px w-10 bg-linear-to-r from-accent to-indigo-500/40",
+              centered ? "origin-center" : "origin-left"
+            )}
+          />
           <span>{label}</span>
         </p>
       )}

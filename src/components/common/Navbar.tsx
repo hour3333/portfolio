@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchButton } from "@/components/common/CommandPalette";
-import { siteConfig } from "@/data/portfolio";
+import { logoText, siteConfig } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 
@@ -28,9 +28,6 @@ import { cn } from "@/lib/utils";
    active on that page and anything under it.
    ======================================================================== */
 
-// Site name from the address: "fangyuke.pages.dev" → "fangyuke"
-// (a custom domain like "fangyuke.dev" is shown in full)
-const logoText = new URL(siteConfig.url).host.replace(/(\.[a-z0-9-]+)?\.(workers|pages)\.dev$|\.vercel\.app$/, "");
 
 /**
  * Nav link: a homepage section ("#about") or a page ("/projects").

@@ -55,6 +55,12 @@ export const siteConfig: PortfolioData = {
   ],
 };
 
+/**
+ * Logo text in the Navbar and Footer, from the address:
+ * "fangyuke.pages.dev" → "fangyuke" (a custom domain like "fangyuke.dev" is shown in full)
+ */
+export const logoText = new URL(siteConfig.url).host.replace(/(\.[a-z0-9-]+)?\.(workers|pages)\.dev$|\.vercel\.app$/, "");
+
 /** Social links that have a URL filled in — use this to render links. */
 export const visibleSocials = siteConfig.socials.filter((social) => social.url.trim() !== "");
 
