@@ -53,15 +53,24 @@ async function fetchGitHubStats(username: string): Promise<GitHubStats> {
   return { publicRepos: user.public_repos, languages, joined: user.created_at };
 }
 
-/** GitHub stats, or null if GitHub is unavailable (the strip then hides those tiles). */
-export async function getGitHubStats(username: string): Promise<GitHubStats | null> {
-  try {
-    return await fetchGitHubStats(username);
-  } catch (error) {
-    // Shows in the build log, so a missing stats tile can be explained
-    console.warn(`GitHub stats unavailable: ${error instanceof Error ? error.message : String(error)}`);
-    return null;
+const statsCache = new Map<string, Promise<GitHubStats | null>>();
+
+/**
+ * GitHub stats, or null if GitHub is unavailable (the strip then hides those
+ * tiles). Asked once per build process: Highlights and the Projects section
+ * share the answer.
+ */
+export function getGitHubStats(username: string): Promise<GitHubStats | null> {
+  let stats = statsCache.get(username);
+  if (!stats) {
+    stats = fetchGitHubStats(username).catch((error: unknown) => {
+      // Shows in the build log, so a missing stats tile can be explained
+      console.warn(`GitHub stats unavailable: ${error instanceof Error ? error.message : String(error)}`);
+      return null;
+    });
+    statsCache.set(username, stats);
   }
+  return stats;
 }
 
 /** "https://github.com/hour3333" → "hour3333" */

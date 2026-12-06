@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers (copied to out/_headers by the build).
+# Pages already sends Referrer-Policy and X-Content-Type-Options.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

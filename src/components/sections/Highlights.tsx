@@ -63,7 +63,7 @@ export async function Highlights({ className }: { className?: string }) {
     const joined = new Date(github.joined);
     stats.push({
       value: String(joined.getUTCFullYear()),
-      label: "Building in public since",
+      label: "On GitHub since",
       caption: joined.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
     });
   }

@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Full history, so the sitemap gets each page's real last-changed date
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
