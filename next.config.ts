@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   // Static hosting has no image resizer, so images are served as they are
   images: { unoptimized: true },
   turbopack: {
+    // This folder is the project root (there's a stray package-lock.json in
+    // the home folder that Next would otherwise notice and warn about)
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

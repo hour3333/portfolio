@@ -66,7 +66,7 @@ npm run build
 | What | Where |
 | --- | --- |
 | Name, nickname, bio, email, social links | `src/data/portfolio.ts` |
-| Tech stack | `sampleSkills` in `src/data/portfolio.ts` |
+| Tech stack | `skillGroups` in `src/data/portfolio.ts` |
 | Projects | `src/data/projects.ts` (images go in `public/images/projects/`) |
 | Profile photo | `public/images/profile.jpg` |
 | Colors (light + dark) | `--c-*` variables at the top of `src/app/globals.css` |

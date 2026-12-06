@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CircuitBoard } from "@/components/ui/CircuitBoard";
-import { sampleSkills } from "@/data/portfolio";
+import { skillGroups } from "@/data/portfolio";
 import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
@@ -11,12 +11,12 @@ import { cn, staggerStyle } from "@/lib/utils";
    as a circuit board (ui/CircuitBoard.tsx)
    ========================================================================
    - Left: heading, how many tools / areas, a chip per category with its
-     count (all from sampleSkills in src/data/portfolio.ts)
+     count (all from skillGroups in src/data/portfolio.ts)
    - Right: the circuit board; full screen width on phones for room
    ======================================================================== */
 
 export const TechStack: React.FC<{ className?: string }> = ({ className }) => {
-  const skills = [...new Set(sampleSkills.flatMap((group) => group.skills))];
+  const skills = [...new Set(skillGroups.flatMap((group) => group.skills))];
 
   return (
     <section aria-label="Tech stack" className={cn("overflow-x-clip py-12 sm:py-20", className)}>
@@ -27,11 +27,11 @@ export const TechStack: React.FC<{ className?: string }> = ({ className }) => {
             <SectionHeader
               label="Stack"
               title="Tools I Work With"
-              subtitle={`${skills.length} tools across ${sampleSkills.length} areas, from code to cables and cameras.`}
+              subtitle={`${skills.length} tools across ${skillGroups.length} areas, from code to cables and cameras.`}
               className="mb-6 sm:mb-8"
             />
             <ul className="flex flex-wrap gap-2">
-              {sampleSkills.map((group, i) => (
+              {skillGroups.map((group, i) => (
                 <li
                   key={group.category}
                   style={staggerStyle(i + 3)}

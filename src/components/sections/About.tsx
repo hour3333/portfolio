@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
-import { siteConfig, sampleSkills, sampleExperiences, currentlyLearning } from "@/data/portfolio";
+import { siteConfig, skillGroups as allSkillGroups, jobs, currentlyLearning } from "@/data/portfolio";
 import { SkillGroup } from "@/types";
 import { cn, staggerStyle } from "@/lib/utils";
 
@@ -83,14 +83,14 @@ export const About: React.FC<AboutProps> = ({
     ...(siteConfig.nickname ? [{ label: "Nickname", value: siteConfig.nickname }] : []),
     ...(siteConfig.location ? [{ label: "Based in", value: siteConfig.location }] : []),
     { label: "Role", value: siteConfig.title },
-    // Current job, from sampleExperiences (newest first)
-    ...(sampleExperiences[0]
-      ? [{ label: "Work", value: `${sampleExperiences[0].role} ${sampleExperiences[0].company}` }]
+    // Current job, from jobs (newest first)
+    ...(jobs[0]
+      ? [{ label: "Work", value: `${jobs[0].role} ${jobs[0].company}` }]
       : []),
     { label: "Focus", value: "Web development" },
   ],
   learning = currentlyLearning,
-  skillGroups = sampleSkills,
+  skillGroups = allSkillGroups,
   interests = DEFAULT_INTERESTS,
   quote = {
     text: "Simplicity is about subtracting the obvious and adding the meaningful.",

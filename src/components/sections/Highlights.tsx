@@ -1,6 +1,6 @@
 import React from "react";
 import { Container } from "@/components/ui/Container";
-import { siteConfig, sampleSkills } from "@/data/portfolio";
+import { siteConfig, skillGroups } from "@/data/portfolio";
 import { getGitHubStats, githubUsername } from "@/lib/github";
 import { cn } from "@/lib/utils";
 import { CountUp } from "@/components/ui/CountUp";
@@ -11,7 +11,7 @@ import { CountUp } from "@/components/ui/CountUp";
    Every number is worked out from real data, never typed in by hand:
      · Public repos + languages + "since" → live from your GitHub profile
        (cached for a day; those tiles hide if GitHub can't be reached)
-     · Tools & technologies → counted from sampleSkills in data/portfolio.ts
+     · Tools & technologies → counted from skillGroups in data/portfolio.ts
    Projects aren't shown on the homepage; they live on /projects.
    Sits right under the Hero (often above the fold), so it uses the CSS
    fade-in instead of <Reveal>, which would keep it hidden until hydration.
@@ -44,7 +44,7 @@ export async function Highlights({ className }: { className?: string }) {
   const username = githubUsername(githubUrl);
   const github = username ? await getGitHubStats(username) : null;
 
-  const techCount = new Set(sampleSkills.flatMap((group) => group.skills)).size;
+  const techCount = new Set(skillGroups.flatMap((group) => group.skills)).size;
 
   const stats: Stat[] = [];
   if (github && github.publicRepos > 0) {
@@ -57,7 +57,7 @@ export async function Highlights({ className }: { className?: string }) {
   stats.push({
     value: String(techCount),
     label: "Tools & technologies",
-    caption: `Across ${sampleSkills.length} areas, from ${sampleSkills[0]?.category.toLowerCase()} to ${sampleSkills.at(-1)?.category.toLowerCase()}`,
+    caption: `Across ${skillGroups.length} areas, from ${skillGroups[0]?.category.toLowerCase()} to ${skillGroups.at(-1)?.category.toLowerCase()}`,
   });
   if (github) {
     const joined = new Date(github.joined);

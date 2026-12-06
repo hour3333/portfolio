@@ -6,14 +6,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TimelineProgress } from "@/components/ui/TimelineProgress";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
 import { splitDuty } from "@/lib/experience";
-import { sampleExperiences } from "@/data/portfolio";
+import { jobs } from "@/data/portfolio";
 import { ExperienceItem } from "@/types";
 import { cn, staggerStyle } from "@/lib/utils";
 
 /* ========================================================================
    Experience Section — jobs as a vertical timeline
    ========================================================================
-   Data comes from sampleExperiences in src/data/portfolio.ts (newest first).
+   Data comes from jobs in src/data/portfolio.ts (newest first).
    - The line fills with blue as you scroll; each job's dot lights up when
      it reaches the middle of the screen (ui/TimelineProgress.tsx)
    - Each duty is a tile: "Networking: help set up…" → icon + "Networking"
@@ -32,7 +32,7 @@ export interface ExperienceProps {
 export const Experience: React.FC<ExperienceProps> = ({
   heading = "Where I've Worked",
   subtitle = "Hands-on IT work alongside my studies.",
-  experiences = sampleExperiences,
+  experiences = jobs,
   className,
 }) => {
   if (experiences.length === 0) return null;

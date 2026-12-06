@@ -68,7 +68,7 @@ export const visibleSocials = siteConfig.socials.filter((social) => social.url.t
 
 // Your jobs, newest first. Shown in the Experience section.
 // `period` and `location` are optional: leave them out to hide them.
-export const sampleExperiences: ExperienceItem[] = [
+export const jobs: ExperienceItem[] = [
   {
     id: "spp-it",
     role: "IT",
@@ -85,7 +85,7 @@ export const sampleExperiences: ExperienceItem[] = [
 // What you're learning right now. Shown in About.
 export const currentlyLearning = ["Full-stack architecture", "Systems programming", "TypeScript"];
 
-export const sampleSkills: SkillGroup[] = [
+export const skillGroups: SkillGroup[] = [
   {
     category: "Frontend",
     description: "Building responsive, semantic, and modern web interfaces.",
