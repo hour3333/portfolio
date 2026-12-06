@@ -235,6 +235,48 @@
   animation: caret-blink 1s steps(1) infinite;
 }
 
+/* Highlighter (sections/About.tsx, <mark class="hl">): a soft blue marker
+   behind key phrases, sweeping in left to right (across line breaks) once
+   its tile scrolls into view. Without JS: simply shown. */
+.hl {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(
+    transparent 58%,
+    color-mix(in oklab, var(--c-accent) 24%, transparent) 58%,
+    color-mix(in oklab, var(--c-accent) 24%, transparent) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 2px;
+}
+
+[data-theme="dark"] .hl {
+  background-image: linear-gradient(
+    transparent 58%,
+    color-mix(in oklab, var(--c-accent) 32%, transparent) 58%,
+    color-mix(in oklab, var(--c-accent) 32%, transparent) 92%,
+    transparent 92%
+  );
+}
+
+.js .reveal-root:not(.is-visible) .hl {
+  background-size: 0% 100%;
+}
+
+.js .reveal-root.is-visible .hl {
+  transition: background-size 1100ms var(--ease-out-expo) 500ms;
+}
+
+/* Show more (ui/ShowMore.tsx): on phones, extra blocks wait for the button
+   (only once JS has taken over, so nothing can get stuck hidden) */
+@media (max-width: 639px) {
+  .show-more[data-show-more]:not([data-open]) .show-more-extra {
+    display: none;
+  }
+}
+
 /* Experience timeline (ui/TimelineProgress.tsx sets --progress and
    data-lit). The blue line grows with scrolling; a dot is grey until its
    job reaches it, then turns blue and sends out one ring. Without JS:
