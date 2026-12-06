@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Study Journey: plain text + password stay on this computer only
 /private/
+
+# local preview server config (Claude Code)
+/.claude/launch.json
