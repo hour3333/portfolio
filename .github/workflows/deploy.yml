@@ -35,6 +35,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Tests (stop here if anything is broken)
+        run: npm test
+
       - name: Build (static export to out/)
         run: npm run build
         env:

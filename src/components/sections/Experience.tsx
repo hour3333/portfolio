@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TimelineProgress } from "@/components/ui/TimelineProgress";
 import { TECH_ICON_MAP } from "@/components/icons/TechIcons";
+import { splitDuty } from "@/lib/experience";
 import { sampleExperiences } from "@/data/portfolio";
 import { ExperienceItem } from "@/types";
 import { cn, staggerStyle } from "@/lib/utils";
@@ -16,18 +17,10 @@ import { cn, staggerStyle } from "@/lib/utils";
    - The line fills with blue as you scroll; each job's dot lights up when
      it reaches the middle of the screen (ui/TimelineProgress.tsx)
    - Each duty is a tile: "Networking: help set up…" → icon + "Networking"
-     + "Help set up…" (no "Title:" → just the text with a tick)
+     + "Help set up…" (no "Title:" → just the text with a tick; lib/experience.ts)
    - Period and location are optional and hidden when left out
    - Renders nothing if there are no jobs
    ======================================================================== */
-
-/** "Networking: help set up …" → { title: "Networking", text: "Help set up …" } */
-function splitDuty(point: string): { title?: string; text: string } {
-  const match = point.match(/^([^:]{1,30}):\s+(.+)$/);
-  if (!match) return { text: point };
-  const text = match[2];
-  return { title: match[1].trim(), text: text.charAt(0).toUpperCase() + text.slice(1) };
-}
 
 export interface ExperienceProps {
   heading?: string;

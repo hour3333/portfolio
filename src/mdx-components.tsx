@@ -1,22 +1,18 @@
 import React from "react";
 import type { MDXComponents } from "mdx/types";
+import { slugifyHeading } from "@/lib/slug";
 
 /* ========================================================================
    Global styles for MDX content (src/content/**). Required by @next/mdx.
    Uses the site's colour tokens, so it follows light/dark theme.
    ======================================================================== */
 
-/** "How it's built" → "how-its-built" (for #anchor links to headings) */
+/** Heading id from its plain text, e.g. "How it's built" → "how-its-built" (lib/slug.ts) */
 function slugify(children: React.ReactNode): string | undefined {
   const text = React.Children.toArray(children)
     .map((child) => (typeof child === "string" || typeof child === "number" ? String(child) : ""))
     .join("");
-  const slug = text
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return slug || undefined;
+  return slugifyHeading(text) || undefined;
 }
 
 const components: MDXComponents = {

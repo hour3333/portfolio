@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { slugifyHeading } from "@/lib/slug";
 
 /* ========================================================================
    Project MDX helpers — reading time + "On this page" headings
@@ -17,7 +18,7 @@ const CONTENT_DIR = path.join(process.cwd(), "src", "content", "projects");
 const WORDS_PER_MINUTE = 200;
 
 export interface TocHeading {
-  /** Matches the id src/mdx-components.tsx puts on the <h2> */
+  /** Same id src/mdx-components.tsx puts on the <h2> (both use lib/slug.ts) */
   id: string;
   /** Plain text label */
   text: string;
@@ -27,19 +28,6 @@ export interface ProjectContentInfo {
   words: number;
   minutes: number;
   headings: TocHeading[];
-}
-
-/**
- * Same steps as slugify() in src/mdx-components.tsx — keep the two in sync,
- * or the table of contents links will point at the wrong ids.
- * "How it's built" → "how-its-built"
- */
-export function slugifyHeading(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 /** Drops MDX comments and import/export lines — not part of the reading text */
