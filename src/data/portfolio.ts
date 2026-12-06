@@ -22,10 +22,13 @@ export const siteConfig: PortfolioData = {
   url: "https://fangyuke.pages.dev",
   bio: "I'm a student passionate about technology, programming, and modern web development. I enjoy creating clean, functional, and user-friendly digital experiences.",
   photo: {
-    // Either a file in public/images ("/images/profile.jpg") or a direct
-    // image link ("https://…/photo.jpg"). Portrait, ~1000×1250px works best.
+    // Either a file in public/images ("/images/profile-720.webp") or a direct
+    // image link ("https://…/photo.jpg"). Portrait, ~720px wide is plenty (it's
+    // shown at most 340px wide); WebP keeps it small. The full-size original
+    // is in design/profile-original.jpg. Use a NEW file name when you change
+    // it, or browsers keep showing the old picture from their cache.
     // If it fails to load, an initials placeholder is shown.
-    src: "/images/profile.jpg",
+    src: "/images/profile-720.webp",
     alt: `Portrait of ${NAME}`,
   },
   email: "chounlyhour13@gmail.com",
