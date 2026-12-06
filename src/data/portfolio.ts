@@ -1,5 +1,4 @@
-import { PortfolioData, ProjectItem, ExperienceItem, SkillGroup } from "@/types";
-import { projectsData } from "./projects";
+import { PortfolioData, ExperienceItem, SkillGroup } from "@/types";
 
 const NAME = "CHOUN LYHOUR";
 
@@ -63,8 +62,6 @@ export const logoText = new URL(siteConfig.url).host.replace(/(\.[a-z0-9-]+)?\.(
 
 /** Social links that have a URL filled in — use this to render links. */
 export const visibleSocials = siteConfig.socials.filter((social) => social.url.trim() !== "");
-
-export const sampleProjects: ProjectItem[] = projectsData;
 
 // Your jobs, newest first. Shown in the Experience section.
 // `period` and `location` are optional: leave them out to hide them.

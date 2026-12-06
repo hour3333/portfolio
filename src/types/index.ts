@@ -37,11 +37,6 @@ export interface ExperienceItem {
   technologies?: string[];
 }
 
-export interface TechnologyItem {
-  name: string;
-  description?: string;
-}
-
 export interface SkillGroup {
   category: string;
   description?: string;
